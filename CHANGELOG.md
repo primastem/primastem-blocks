@@ -4,7 +4,7 @@
 
 ## [Unreleased]
 
-- Block: **play sound N** — plays a numbered sound (`x000`–`x998`) stored on the robot. Maps to command `0x04`, blocking (busy → free). Index clamped to 0–998. Labels translated for fr / de / es / it / pt-br / ru (other locales fall back to English).
+- Block: **play sound N** — plays a numbered sound stored on the robot. Maps to command `0x04`, blocking (busy → free). Index clamped to 0–998; **default 5** (`x005` "Hi!" — the first file; `x000`–`x004` don't exist). Labels translated for fr / de / es / it / pt-br / ru (other locales fall back to English). See the [Audio Files Reference](https://docs.primastem.com/en/sounds_reference.md) for valid indices.
 
 ## [0.1.0] — 2026-06-27
 
@@ -24,7 +24,7 @@ First working version, verified on real hardware.
 
 ## [Unreleased]
 
-- Блок: **играть звук N** — проигрывает звук по номеру (`x000`–`x998`) из памяти робота. Команда `0x04`, блокирующая (busy → free). Индекс ограничен 0–998. Подписи переведены на fr / de / es / it / pt-br / ru (остальные локали — фолбэк на английский).
+- Блок: **играть звук N** — проигрывает звук по номеру из памяти робота. Команда `0x04`, блокирующая (busy → free). Индекс ограничен 0–998; **дефолт 5** (`x005` «Hi!» — первый файл; `x000`–`x004` не существуют). Подписи переведены на fr / de / es / it / pt-br / ru (остальные локали — фолбэк на английский). Допустимые индексы — в [Audio Files Reference](https://docs.primastem.com/en/sounds_reference.md).
 
 ## [0.1.0] — 2026-06-27
 

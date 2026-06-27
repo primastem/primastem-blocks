@@ -830,7 +830,8 @@
             blockType: Scratch.BlockType.COMMAND,
             text: t('sound', 'play sound [N]'),
             arguments: {
-              N: { type: Scratch.ArgumentType.NUMBER, defaultValue: 0 }
+              // default 5 = first real file on the robot (x005 "Hi!"); x000–x004 do not exist
+              N: { type: Scratch.ArgumentType.NUMBER, defaultValue: 5 }
             }
           },
           { opcode: 'stop', blockType: Scratch.BlockType.COMMAND, text: t('stop', 'stop') },

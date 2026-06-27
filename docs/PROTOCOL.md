@@ -55,6 +55,7 @@ function buildPacket(type, main, second) {
 - main = numeric sound index `0..998` (u32, **not** ASCII). Firmware plays `/spiffs/x%03d.mp3`; `main >= 999` is rejected.
 - second = 0.
 - Blocking — sends BUSY on start, FREE when the clip finishes.
+- **Not every index has a file.** Audio files start at `x005`; `x000`–`x004` do not exist. A missing file plays nothing (still BUSY→FREE). Full list: [Audio Files Reference](https://docs.primastem.com/en/sounds_reference.md).
 - Example: sound 5 → `04 05 00 00 00 00 00 00 00`.
 
 ### break (`0xFF`)
@@ -129,6 +130,7 @@ function buildPacket(type, main, second) {
 - main = числовой индекс звука `0..998` (u32, **не** ASCII). Прошивка играет `/spiffs/x%03d.mp3`; `main >= 999` отклоняется.
 - second = 0.
 - Блокирующая — BUSY при старте, FREE по завершении клипа.
+- **Файл есть не у каждого индекса.** Аудиофайлы начинаются с `x005`; `x000`–`x004` не существуют. Отсутствующий файл ничего не играет (BUSY→FREE всё равно). Полный список: [Audio Files Reference](https://docs.primastem.com/en/sounds_reference.md).
 - Пример: звук 5 → `04 05 00 00 00 00 00 00 00`.
 
 ### break (`0xFF`)

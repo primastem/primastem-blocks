@@ -22,7 +22,7 @@ A Scratch (TurboWarp) extension that controls the physical **PrimaSTEM** robot o
 | drive forward / back by N mm | Drive a distance in millimetres |
 | turn left / right by N° | Turn by an angle in degrees |
 | set LED side, color | Set the LED color on the left / right / both diodes |
-| play sound N | Play sound `x000`–`x998` stored on the robot (blocking) |
+| play sound N | Play a numbered sound stored on the robot (blocking). Files start at `x005` (`x000`–`x004` don't exist) — see the [Audio Files Reference](https://docs.primastem.com/en/sounds_reference.md) |
 | stop | Emergency stop (interrupts immediately) |
 | robot free? | Boolean — is the robot idle? |
 | robot connected? | Boolean — is it connected? |
@@ -97,7 +97,7 @@ npm test   # runs the packet-encoder self-test
 | ехать вперёд / назад на N мм | Проехать расстояние в миллиметрах |
 | повернуть влево / вправо на N° | Повернуть на угол в градусах |
 | LED сторона, цвет | Цвет LED на левом / правом / обоих диодах |
-| играть звук N | Проиграть звук `x000`–`x998` из памяти робота (блокирующая) |
+| играть звук N | Проиграть звук по номеру из памяти робота (блокирующая). Файлы начинаются с `x005` (`x000`–`x004` нет) — см. [Audio Files Reference](https://docs.primastem.com/en/sounds_reference.md) |
 | стоп | Аварийный стоп (прерывает мгновенно) |
 | робот свободен? | Boolean — робот не занят? |
 | робот подключён? | Boolean — подключён? |

@@ -25,7 +25,7 @@ A Scratch (TurboWarp) extension that controls the physical **PrimaSTEM** robot o
 | robot free? | Boolean — is the robot idle? |
 | robot connected? | Boolean — is it connected? |
 
-> The current build's on-screen block labels are in Russian. English localization is planned.
+> Block labels follow the editor language. English is the default; French, German, Spanish, Russian, Italian, Portuguese, Dutch, Polish, Ukrainian, Czech, Swedish, Turkish, Japanese, Chinese, and Korean are included. Other locales fall back to English.
 
 ## Requirements
 
@@ -97,6 +97,8 @@ npm test   # runs the packet-encoder self-test
 | стоп | Аварийный стоп (прерывает мгновенно) |
 | робот свободен? | Boolean — робот не занят? |
 | робот подключён? | Boolean — подключён? |
+
+> Подписи блоков следуют языку редактора. По умолчанию английский; включены французский, немецкий, испанский, русский, итальянский, португальский, нидерландский, польский, украинский, чешский, шведский, турецкий, японский, китайский и корейский. Для остальных языков — фолбэк на английский.
 
 ## Требования
 

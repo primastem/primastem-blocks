@@ -30,6 +30,7 @@
       'primastem.red': 'rouge', 'primastem.green': 'vert', 'primastem.cyan': 'cyan'
     },
     de: {
+      'primastem.category': 'PrimaSTEM Roboter',
       'primastem.connect': 'Roboter verbinden', 'primastem.disconnect': 'Roboter trennen',
       'primastem.drive': 'fahre [DIR] um [MM] mm', 'primastem.turn': 'drehe [SIDE] um [DEG] Grad',
       'primastem.led': 'LED [LEDSIDE] Farbe [COLOR]', 'primastem.stop': 'stopp',
@@ -84,6 +85,7 @@
       'primastem.red': 'rood', 'primastem.green': 'groen', 'primastem.cyan': 'cyaan'
     },
     ru: {
+      'primastem.category': 'PrimaSTEM Робот',
       'primastem.connect': 'подключить робота', 'primastem.disconnect': 'отключить робота',
       'primastem.drive': 'ехать [DIR] на [MM] мм', 'primastem.turn': 'повернуть [SIDE] на [DEG] °',
       'primastem.led': 'LED [LEDSIDE] цвет [COLOR]', 'primastem.stop': 'стоп',
@@ -95,6 +97,7 @@
       'primastem.red': 'красный', 'primastem.green': 'зелёный', 'primastem.cyan': 'голубой'
     },
     uk: {
+      'primastem.category': 'PrimaSTEM Робот',
       'primastem.connect': 'підключити робота', 'primastem.disconnect': 'відключити робота',
       'primastem.drive': 'їхати [DIR] на [MM] мм', 'primastem.turn': 'повернути [SIDE] на [DEG] °',
       'primastem.led': 'LED [LEDSIDE] колір [COLOR]', 'primastem.stop': 'стоп',
@@ -145,6 +148,7 @@
       'primastem.red': 'kırmızı', 'primastem.green': 'yeşil', 'primastem.cyan': 'camgöbeği'
     },
     ja: {
+      'primastem.category': 'PrimaSTEM ロボット',
       'primastem.connect': 'ロボットに接続', 'primastem.disconnect': 'ロボットを切断',
       'primastem.drive': '[DIR]に [MM] mm 進む', 'primastem.turn': '[SIDE]に [DEG] 度 回す',
       'primastem.led': 'LED [LEDSIDE] 色 [COLOR]', 'primastem.stop': '停止',
@@ -165,6 +169,7 @@
       'primastem.red': '红色', 'primastem.green': '绿色', 'primastem.cyan': '青色'
     },
     ko: {
+      'primastem.category': 'PrimaSTEM 로봇',
       'primastem.connect': '로봇 연결', 'primastem.disconnect': '로봇 연결 해제',
       'primastem.drive': '[DIR]으로 [MM] mm 이동', 'primastem.turn': '[SIDE]으로 [DEG]도 회전',
       'primastem.led': 'LED [LEDSIDE] 색 [COLOR]', 'primastem.stop': '정지',
@@ -205,6 +210,7 @@
       'primastem.red': 'raud', 'primastem.green': 'grøn', 'primastem.cyan': 'cyan'
     },
     fi: {
+      'primastem.category': 'PrimaSTEM Robotti',
       'primastem.connect': 'yhdistä robotti', 'primastem.disconnect': 'katkaise robotti',
       'primastem.drive': 'aja [DIR] [MM] mm', 'primastem.turn': 'käänny [SIDE] [DEG] astetta',
       'primastem.led': 'LED [LEDSIDE] väri [COLOR]', 'primastem.stop': 'pysäytä',
@@ -265,6 +271,7 @@
       'primastem.red': 'crvena', 'primastem.green': 'zelena', 'primastem.cyan': 'tirkizna'
     },
     sr: {
+      'primastem.category': 'PrimaSTEM Робот',
       'primastem.connect': 'повежи робота', 'primastem.disconnect': 'прекини робота',
       'primastem.drive': 'вози [DIR] [MM] mm', 'primastem.turn': 'окрени [SIDE] [DEG] степени',
       'primastem.led': 'LED [LEDSIDE] боја [COLOR]', 'primastem.stop': 'заустави',
@@ -275,6 +282,7 @@
       'primastem.red': 'црвена', 'primastem.green': 'зелена', 'primastem.cyan': 'тиркизна'
     },
     bg: {
+      'primastem.category': 'PrimaSTEM Робот',
       'primastem.connect': 'свържи робота', 'primastem.disconnect': 'прекъсни робота',
       'primastem.drive': 'движи се [DIR] [MM] мм', 'primastem.turn': 'завий [SIDE] [DEG] градуса',
       'primastem.led': 'LED [LEDSIDE] цвят [COLOR]', 'primastem.stop': 'спри',
@@ -285,6 +293,7 @@
       'primastem.red': 'червен', 'primastem.green': 'зелен', 'primastem.cyan': 'циан'
     },
     be: {
+      'primastem.category': 'PrimaSTEM Робат',
       'primastem.connect': 'падключыць робата', 'primastem.disconnect': 'адключыць робата',
       'primastem.drive': 'ехаць [DIR] на [MM] мм', 'primastem.turn': 'павярнуць [SIDE] на [DEG]°',
       'primastem.led': 'LED [LEDSIDE] колер [COLOR]', 'primastem.stop': 'стоп',
@@ -295,6 +304,7 @@
       'primastem.red': 'чырвоны', 'primastem.green': 'зялёны', 'primastem.cyan': 'блакітны'
     },
     el: {
+      'primastem.category': 'PrimaSTEM Ρομπότ',
       'primastem.connect': 'σύνδεση ρομπότ', 'primastem.disconnect': 'αποσύνδεση ρομπότ',
       'primastem.drive': 'κίνηση [DIR] [MM] mm', 'primastem.turn': 'στρίψε [SIDE] [DEG] μοίρες',
       'primastem.led': 'LED [LEDSIDE] χρώμα [COLOR]', 'primastem.stop': 'στοπ',
@@ -315,6 +325,7 @@
       'primastem.red': 'punane', 'primastem.green': 'roheline', 'primastem.cyan': 'tsüaan'
     },
     lv: {
+      'primastem.category': 'PrimaSTEM Robots',
       'primastem.connect': 'savienot robotu', 'primastem.disconnect': 'atvienot robotu',
       'primastem.drive': 'brauc [DIR] [MM] mm', 'primastem.turn': 'pagriezies [SIDE] [DEG] grādus',
       'primastem.led': 'LED [LEDSIDE] krāsa [COLOR]', 'primastem.stop': 'apstāties',
@@ -325,6 +336,7 @@
       'primastem.red': 'sarkans', 'primastem.green': 'zaļš', 'primastem.cyan': 'ciāns'
     },
     lt: {
+      'primastem.category': 'PrimaSTEM Robotas',
       'primastem.connect': 'prijungti robotą', 'primastem.disconnect': 'atjungti robotą',
       'primastem.drive': 'važiuoti [DIR] [MM] mm', 'primastem.turn': 'pasukti [SIDE] [DEG] laipsnių',
       'primastem.led': 'LED [LEDSIDE] spalva [COLOR]', 'primastem.stop': 'stop',
@@ -386,6 +398,7 @@
       'primastem.red': 'rojo', 'primastem.green': 'verde', 'primastem.cyan': 'cian'
     },
     pt: {
+      'primastem.category': 'PrimaSTEM Robô',
       'primastem.connect': 'ligar o robô', 'primastem.disconnect': 'desligar o robô',
       'primastem.drive': 'andar [DIR] [MM] mm', 'primastem.turn': 'virar [SIDE] [DEG] graus',
       'primastem.led': 'LED [LEDSIDE] cor [COLOR]', 'primastem.stop': 'parar',
@@ -396,6 +409,7 @@
       'primastem.red': 'vermelho', 'primastem.green': 'verde', 'primastem.cyan': 'ciano'
     },
     ga: {
+      'primastem.category': 'PrimaSTEM Róbat',
       'primastem.connect': 'ceangail an róbat', 'primastem.disconnect': 'dícheangail an róbat',
       'primastem.drive': 'tiomáin [DIR] [MM] mm', 'primastem.turn': 'cas [SIDE] [DEG] céim',
       'primastem.led': 'LED [LEDSIDE] dath [COLOR]', 'primastem.stop': 'stad',
@@ -466,6 +480,7 @@
       'primastem.red': 'đỏ', 'primastem.green': 'xanh lá', 'primastem.cyan': 'xanh lơ'
     },
     th: {
+      'primastem.category': 'PrimaSTEM หุ่นยนต์',
       'primastem.connect': 'เชื่อมต่อหุ่นยนต์', 'primastem.disconnect': 'ตัดการเชื่อมต่อหุ่นยนต์',
       'primastem.drive': 'เคลื่อนที่ [DIR] [MM] มม.', 'primastem.turn': 'หมุน [SIDE] [DEG] องศา',
       'primastem.led': 'LED [LEDSIDE] สี [COLOR]', 'primastem.stop': 'หยุด',
@@ -476,6 +491,7 @@
       'primastem.red': 'แดง', 'primastem.green': 'เขียว', 'primastem.cyan': 'ฟ้า'
     },
     hi: {
+      'primastem.category': 'PrimaSTEM रोबोट',
       'primastem.connect': 'रोबोट कनेक्ट करें', 'primastem.disconnect': 'रोबोट डिस्कनेक्ट करें',
       'primastem.drive': '[DIR] [MM] मिमी चलें', 'primastem.turn': '[SIDE] [DEG] डिग्री मुड़ें',
       'primastem.led': 'LED [LEDSIDE] रंग [COLOR]', 'primastem.stop': 'रुको',
@@ -486,6 +502,7 @@
       'primastem.red': 'लाल', 'primastem.green': 'हरा', 'primastem.cyan': 'सियान'
     },
     bn: {
+      'primastem.category': 'PrimaSTEM রোবট',
       'primastem.connect': 'রোবট সংযোগ করুন', 'primastem.disconnect': 'রোবট বিচ্ছিন্ন করুন',
       'primastem.drive': '[DIR] [MM] মিমি চলুন', 'primastem.turn': '[SIDE] [DEG] ডিগ্রি ঘুরুন',
       'primastem.led': 'LED [LEDSIDE] রঙ [COLOR]', 'primastem.stop': 'থামো',
@@ -496,6 +513,7 @@
       'primastem.red': 'লাল', 'primastem.green': 'সবুজ', 'primastem.cyan': 'সায়ান'
     },
     he: {
+      'primastem.category': 'PrimaSTEM רובוט',
       'primastem.connect': 'חבר רובוט', 'primastem.disconnect': 'נתק רובוט',
       'primastem.drive': 'נסע [DIR] [MM] מ"מ', 'primastem.turn': 'פנה [SIDE] [DEG] מעלות',
       'primastem.led': 'LED [LEDSIDE] צבע [COLOR]', 'primastem.stop': 'עצור',
@@ -506,6 +524,7 @@
       'primastem.red': 'אדום', 'primastem.green': 'ירוק', 'primastem.cyan': 'תכלת'
     },
     ar: {
+      'primastem.category': 'PrimaSTEM روبوت',
       'primastem.connect': 'توصيل الروبوت', 'primastem.disconnect': 'فصل الروبوت',
       'primastem.drive': 'تحرك [DIR] [MM] مم', 'primastem.turn': 'استدر [SIDE] [DEG] درجة',
       'primastem.led': 'LED [LEDSIDE] لون [COLOR]', 'primastem.stop': 'توقف',
@@ -516,6 +535,7 @@
       'primastem.red': 'أحمر', 'primastem.green': 'أخضر', 'primastem.cyan': 'سماوي'
     },
     fa: {
+      'primastem.category': 'PrimaSTEM ربات',
       'primastem.connect': 'اتصال ربات', 'primastem.disconnect': 'قطع ربات',
       'primastem.drive': 'حرکت [DIR] [MM] میلی‌متر', 'primastem.turn': 'چرخش [SIDE] [DEG] درجه',
       'primastem.led': 'LED [LEDSIDE] رنگ [COLOR]', 'primastem.stop': 'توقف',
@@ -526,6 +546,7 @@
       'primastem.red': 'قرمز', 'primastem.green': 'سبز', 'primastem.cyan': 'فیروزه‌ای'
     },
     ka: {
+      'primastem.category': 'PrimaSTEM რობოტი',
       'primastem.connect': 'რობოტის დაკავშირება', 'primastem.disconnect': 'რობოტის გათიშვა',
       'primastem.drive': 'იარე [DIR] [MM] მმ', 'primastem.turn': 'მოტრიალდი [SIDE] [DEG] გრადუსი',
       'primastem.led': 'LED [LEDSIDE] ფერი [COLOR]', 'primastem.stop': 'გაჩერდი',
@@ -536,6 +557,7 @@
       'primastem.red': 'წითელი', 'primastem.green': 'მწვანე', 'primastem.cyan': 'ცისფერი'
     },
     hy: {
+      'primastem.category': 'PrimaSTEM ռոբոտ',
       'primastem.connect': 'միացնել ռոբոտը', 'primastem.disconnect': 'անջատել ռոբոտը',
       'primastem.drive': 'գնալ [DIR] [MM] մմ', 'primastem.turn': 'շրջվել [SIDE] [DEG] աստիճան',
       'primastem.led': 'LED [LEDSIDE] գույն [COLOR]', 'primastem.stop': 'կանգ',
@@ -556,6 +578,7 @@
       'primastem.red': 'qırmızı', 'primastem.green': 'yaşıl', 'primastem.cyan': 'firuzəyi'
     },
     kk: {
+      'primastem.category': 'PrimaSTEM Робот',
       'primastem.connect': 'роботты қосу', 'primastem.disconnect': 'роботты ажырату',
       'primastem.drive': '[DIR] [MM] мм жүру', 'primastem.turn': '[SIDE] [DEG] градус бұрылу',
       'primastem.led': 'LED [LEDSIDE] түс [COLOR]', 'primastem.stop': 'тоқта',
@@ -566,6 +589,7 @@
       'primastem.red': 'қызыл', 'primastem.green': 'жасыл', 'primastem.cyan': 'көгілдір'
     },
     sw: {
+      'primastem.category': 'PrimaSTEM Roboti',
       'primastem.connect': 'unganisha roboti', 'primastem.disconnect': 'tenganisha roboti',
       'primastem.drive': 'enda [DIR] mm [MM]', 'primastem.turn': 'geuka [SIDE] digrii [DEG]',
       'primastem.led': 'LED [LEDSIDE] rangi [COLOR]', 'primastem.stop': 'simama',
@@ -576,6 +600,7 @@
       'primastem.red': 'nyekundu', 'primastem.green': 'kijani', 'primastem.cyan': 'samawati'
     },
     eo: {
+      'primastem.category': 'PrimaSTEM Roboto',
       'primastem.connect': 'konekti roboton', 'primastem.disconnect': 'malkonekti roboton',
       'primastem.drive': 'veturi [DIR] [MM] mm', 'primastem.turn': 'turni [SIDE] [DEG] gradojn',
       'primastem.led': 'LED [LEDSIDE] koloro [COLOR]', 'primastem.stop': 'halti',
@@ -791,7 +816,10 @@
     getInfo() {
       return {
         id: 'primastem',
-        name: 'PrimaSTEM Robot',
+        // Translatable category label. English/Latin-script locales keep "PrimaSTEM
+        // Robot" (robot is the same word); non-Latin/different locales override via
+        // the 'primastem.category' translation key.
+        name: t('category', 'PrimaSTEM Robot'),
         color1: '#1f8fff',
         color2: '#1574d6',
         blocks: [

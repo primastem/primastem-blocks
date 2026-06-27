@@ -167,6 +167,426 @@
       'primastem.left': '왼쪽', 'primastem.right': '오른쪽',
       'primastem.ledLeft': '왼쪽', 'primastem.ledRight': '오른쪽', 'primastem.both': '둘 다',
       'primastem.red': '빨강', 'primastem.green': '초록', 'primastem.cyan': '청록'
+    },
+    da: {
+      'primastem.connect': 'forbind robot', 'primastem.disconnect': 'afbryd robot',
+      'primastem.drive': 'kør [DIR] [MM] mm', 'primastem.turn': 'drej [SIDE] [DEG] grader',
+      'primastem.led': 'LED [LEDSIDE] farve [COLOR]', 'primastem.stop': 'stop',
+      'primastem.free': 'robot ledig?', 'primastem.connected': 'robot forbundet?',
+      'primastem.forward': 'fremad', 'primastem.back': 'tilbage',
+      'primastem.left': 'venstre', 'primastem.right': 'højre',
+      'primastem.ledLeft': 'venstre', 'primastem.ledRight': 'højre', 'primastem.both': 'begge',
+      'primastem.red': 'rød', 'primastem.green': 'grøn', 'primastem.cyan': 'cyan'
+    },
+    nb: {
+      'primastem.connect': 'koble til robot', 'primastem.disconnect': 'koble fra robot',
+      'primastem.drive': 'kjør [DIR] [MM] mm', 'primastem.turn': 'snu [SIDE] [DEG] grader',
+      'primastem.led': 'LED [LEDSIDE] farge [COLOR]', 'primastem.stop': 'stopp',
+      'primastem.free': 'robot ledig?', 'primastem.connected': 'robot tilkoblet?',
+      'primastem.forward': 'forover', 'primastem.back': 'bakover',
+      'primastem.left': 'venstre', 'primastem.right': 'høyre',
+      'primastem.ledLeft': 'venstre', 'primastem.ledRight': 'høyre', 'primastem.both': 'begge',
+      'primastem.red': 'rød', 'primastem.green': 'grønn', 'primastem.cyan': 'cyan'
+    },
+    nn: {
+      'primastem.connect': 'kople til robot', 'primastem.disconnect': 'kople frå robot',
+      'primastem.drive': 'køyr [DIR] [MM] mm', 'primastem.turn': 'snu [SIDE] [DEG] gradar',
+      'primastem.led': 'LED [LEDSIDE] farge [COLOR]', 'primastem.stop': 'stopp',
+      'primastem.free': 'robot ledig?', 'primastem.connected': 'robot tilkopla?',
+      'primastem.forward': 'framover', 'primastem.back': 'bakover',
+      'primastem.left': 'venstre', 'primastem.right': 'høgre',
+      'primastem.ledLeft': 'venstre', 'primastem.ledRight': 'høgre', 'primastem.both': 'begge',
+      'primastem.red': 'raud', 'primastem.green': 'grøn', 'primastem.cyan': 'cyan'
+    },
+    fi: {
+      'primastem.connect': 'yhdistä robotti', 'primastem.disconnect': 'katkaise robotti',
+      'primastem.drive': 'aja [DIR] [MM] mm', 'primastem.turn': 'käänny [SIDE] [DEG] astetta',
+      'primastem.led': 'LED [LEDSIDE] väri [COLOR]', 'primastem.stop': 'pysäytä',
+      'primastem.free': 'robotti vapaa?', 'primastem.connected': 'robotti yhdistetty?',
+      'primastem.forward': 'eteenpäin', 'primastem.back': 'taaksepäin',
+      'primastem.left': 'vasemmalle', 'primastem.right': 'oikealle',
+      'primastem.ledLeft': 'vasen', 'primastem.ledRight': 'oikea', 'primastem.both': 'molemmat',
+      'primastem.red': 'punainen', 'primastem.green': 'vihreä', 'primastem.cyan': 'syaani'
+    },
+    is: {
+      'primastem.connect': 'tengja vélmenni', 'primastem.disconnect': 'aftengja vélmenni',
+      'primastem.drive': 'aka [DIR] [MM] mm', 'primastem.turn': 'snúa [SIDE] [DEG] gráður',
+      'primastem.led': 'LED [LEDSIDE] litur [COLOR]', 'primastem.stop': 'stopp',
+      'primastem.free': 'vélmenni laust?', 'primastem.connected': 'vélmenni tengt?',
+      'primastem.forward': 'áfram', 'primastem.back': 'aftur á bak',
+      'primastem.left': 'til vinstri', 'primastem.right': 'til hægri',
+      'primastem.ledLeft': 'vinstri', 'primastem.ledRight': 'hægri', 'primastem.both': 'bæði',
+      'primastem.red': 'rauður', 'primastem.green': 'grænn', 'primastem.cyan': 'blágrænn'
+    },
+    ro: {
+      'primastem.connect': 'conectează robotul', 'primastem.disconnect': 'deconectează robotul',
+      'primastem.drive': 'mergi [DIR] [MM] mm', 'primastem.turn': 'rotește [SIDE] [DEG] grade',
+      'primastem.led': 'LED [LEDSIDE] culoare [COLOR]', 'primastem.stop': 'stop',
+      'primastem.free': 'robot liber?', 'primastem.connected': 'robot conectat?',
+      'primastem.forward': 'înainte', 'primastem.back': 'înapoi',
+      'primastem.left': 'la stânga', 'primastem.right': 'la dreapta',
+      'primastem.ledLeft': 'stânga', 'primastem.ledRight': 'dreapta', 'primastem.both': 'ambele',
+      'primastem.red': 'roșu', 'primastem.green': 'verde', 'primastem.cyan': 'cyan'
+    },
+    sk: {
+      'primastem.connect': 'pripojiť robota', 'primastem.disconnect': 'odpojiť robota',
+      'primastem.drive': 'choď [DIR] o [MM] mm', 'primastem.turn': 'otoč [SIDE] o [DEG] stupňov',
+      'primastem.led': 'LED [LEDSIDE] farba [COLOR]', 'primastem.stop': 'stop',
+      'primastem.free': 'robot voľný?', 'primastem.connected': 'robot pripojený?',
+      'primastem.forward': 'dopredu', 'primastem.back': 'dozadu',
+      'primastem.left': 'doľava', 'primastem.right': 'doprava',
+      'primastem.ledLeft': 'ľavá', 'primastem.ledRight': 'pravá', 'primastem.both': 'obe',
+      'primastem.red': 'červená', 'primastem.green': 'zelená', 'primastem.cyan': 'azúrová'
+    },
+    sl: {
+      'primastem.connect': 'poveži robota', 'primastem.disconnect': 'prekini robota',
+      'primastem.drive': 'vozi [DIR] [MM] mm', 'primastem.turn': 'zavij [SIDE] [DEG] stopinj',
+      'primastem.led': 'LED [LEDSIDE] barva [COLOR]', 'primastem.stop': 'ustavi',
+      'primastem.free': 'robot prost?', 'primastem.connected': 'robot povezan?',
+      'primastem.forward': 'naprej', 'primastem.back': 'nazaj',
+      'primastem.left': 'levo', 'primastem.right': 'desno',
+      'primastem.ledLeft': 'levo', 'primastem.ledRight': 'desno', 'primastem.both': 'oba',
+      'primastem.red': 'rdeča', 'primastem.green': 'zelena', 'primastem.cyan': 'cijan'
+    },
+    hr: {
+      'primastem.connect': 'poveži robota', 'primastem.disconnect': 'odspoji robota',
+      'primastem.drive': 'vozi [DIR] [MM] mm', 'primastem.turn': 'okreni [SIDE] [DEG] stupnjeva',
+      'primastem.led': 'LED [LEDSIDE] boja [COLOR]', 'primastem.stop': 'zaustavi',
+      'primastem.free': 'robot slobodan?', 'primastem.connected': 'robot povezan?',
+      'primastem.forward': 'naprijed', 'primastem.back': 'natrag',
+      'primastem.left': 'lijevo', 'primastem.right': 'desno',
+      'primastem.ledLeft': 'lijevo', 'primastem.ledRight': 'desno', 'primastem.both': 'oba',
+      'primastem.red': 'crvena', 'primastem.green': 'zelena', 'primastem.cyan': 'tirkizna'
+    },
+    sr: {
+      'primastem.connect': 'повежи робота', 'primastem.disconnect': 'прекини робота',
+      'primastem.drive': 'вози [DIR] [MM] mm', 'primastem.turn': 'окрени [SIDE] [DEG] степени',
+      'primastem.led': 'LED [LEDSIDE] боја [COLOR]', 'primastem.stop': 'заустави',
+      'primastem.free': 'робот слободан?', 'primastem.connected': 'робот повезан?',
+      'primastem.forward': 'напред', 'primastem.back': 'назад',
+      'primastem.left': 'лево', 'primastem.right': 'десно',
+      'primastem.ledLeft': 'лево', 'primastem.ledRight': 'десно', 'primastem.both': 'оба',
+      'primastem.red': 'црвена', 'primastem.green': 'зелена', 'primastem.cyan': 'тиркизна'
+    },
+    bg: {
+      'primastem.connect': 'свържи робота', 'primastem.disconnect': 'прекъсни робота',
+      'primastem.drive': 'движи се [DIR] [MM] мм', 'primastem.turn': 'завий [SIDE] [DEG] градуса',
+      'primastem.led': 'LED [LEDSIDE] цвят [COLOR]', 'primastem.stop': 'спри',
+      'primastem.free': 'роботът свободен ли е?', 'primastem.connected': 'роботът свързан ли е?',
+      'primastem.forward': 'напред', 'primastem.back': 'назад',
+      'primastem.left': 'наляво', 'primastem.right': 'надясно',
+      'primastem.ledLeft': 'ляв', 'primastem.ledRight': 'десен', 'primastem.both': 'двата',
+      'primastem.red': 'червен', 'primastem.green': 'зелен', 'primastem.cyan': 'циан'
+    },
+    be: {
+      'primastem.connect': 'падключыць робата', 'primastem.disconnect': 'адключыць робата',
+      'primastem.drive': 'ехаць [DIR] на [MM] мм', 'primastem.turn': 'павярнуць [SIDE] на [DEG]°',
+      'primastem.led': 'LED [LEDSIDE] колер [COLOR]', 'primastem.stop': 'стоп',
+      'primastem.free': 'робат вольны?', 'primastem.connected': 'робат падключаны?',
+      'primastem.forward': 'наперад', 'primastem.back': 'назад',
+      'primastem.left': 'улева', 'primastem.right': 'управа',
+      'primastem.ledLeft': 'левы', 'primastem.ledRight': 'правы', 'primastem.both': 'абодва',
+      'primastem.red': 'чырвоны', 'primastem.green': 'зялёны', 'primastem.cyan': 'блакітны'
+    },
+    el: {
+      'primastem.connect': 'σύνδεση ρομπότ', 'primastem.disconnect': 'αποσύνδεση ρομπότ',
+      'primastem.drive': 'κίνηση [DIR] [MM] mm', 'primastem.turn': 'στρίψε [SIDE] [DEG] μοίρες',
+      'primastem.led': 'LED [LEDSIDE] χρώμα [COLOR]', 'primastem.stop': 'στοπ',
+      'primastem.free': 'ρομπότ ελεύθερο;', 'primastem.connected': 'ρομπότ συνδεδεμένο;',
+      'primastem.forward': 'εμπρός', 'primastem.back': 'πίσω',
+      'primastem.left': 'αριστερά', 'primastem.right': 'δεξιά',
+      'primastem.ledLeft': 'αριστερό', 'primastem.ledRight': 'δεξί', 'primastem.both': 'και τα δύο',
+      'primastem.red': 'κόκκινο', 'primastem.green': 'πράσινο', 'primastem.cyan': 'κυανό'
+    },
+    et: {
+      'primastem.connect': 'ühenda robot', 'primastem.disconnect': 'ühenda robot lahti',
+      'primastem.drive': 'sõida [DIR] [MM] mm', 'primastem.turn': 'pööra [SIDE] [DEG] kraadi',
+      'primastem.led': 'LED [LEDSIDE] värv [COLOR]', 'primastem.stop': 'peatu',
+      'primastem.free': 'robot vaba?', 'primastem.connected': 'robot ühendatud?',
+      'primastem.forward': 'edasi', 'primastem.back': 'tagasi',
+      'primastem.left': 'vasakule', 'primastem.right': 'paremale',
+      'primastem.ledLeft': 'vasak', 'primastem.ledRight': 'parem', 'primastem.both': 'mõlemad',
+      'primastem.red': 'punane', 'primastem.green': 'roheline', 'primastem.cyan': 'tsüaan'
+    },
+    lv: {
+      'primastem.connect': 'savienot robotu', 'primastem.disconnect': 'atvienot robotu',
+      'primastem.drive': 'brauc [DIR] [MM] mm', 'primastem.turn': 'pagriezies [SIDE] [DEG] grādus',
+      'primastem.led': 'LED [LEDSIDE] krāsa [COLOR]', 'primastem.stop': 'apstāties',
+      'primastem.free': 'robots brīvs?', 'primastem.connected': 'robots savienots?',
+      'primastem.forward': 'uz priekšu', 'primastem.back': 'atpakaļ',
+      'primastem.left': 'pa kreisi', 'primastem.right': 'pa labi',
+      'primastem.ledLeft': 'kreisais', 'primastem.ledRight': 'labais', 'primastem.both': 'abi',
+      'primastem.red': 'sarkans', 'primastem.green': 'zaļš', 'primastem.cyan': 'ciāns'
+    },
+    lt: {
+      'primastem.connect': 'prijungti robotą', 'primastem.disconnect': 'atjungti robotą',
+      'primastem.drive': 'važiuoti [DIR] [MM] mm', 'primastem.turn': 'pasukti [SIDE] [DEG] laipsnių',
+      'primastem.led': 'LED [LEDSIDE] spalva [COLOR]', 'primastem.stop': 'stop',
+      'primastem.free': 'robotas laisvas?', 'primastem.connected': 'robotas prijungtas?',
+      'primastem.forward': 'pirmyn', 'primastem.back': 'atgal',
+      'primastem.left': 'kairėn', 'primastem.right': 'dešinėn',
+      'primastem.ledLeft': 'kairys', 'primastem.ledRight': 'dešinys', 'primastem.both': 'abu',
+      'primastem.red': 'raudona', 'primastem.green': 'žalia', 'primastem.cyan': 'žydra'
+    },
+    hu: {
+      'primastem.connect': 'robot csatlakoztatása', 'primastem.disconnect': 'robot leválasztása',
+      'primastem.drive': 'menj [DIR] [MM] mm-t', 'primastem.turn': 'fordulj [SIDE] [DEG] fokot',
+      'primastem.led': 'LED [LEDSIDE] szín [COLOR]', 'primastem.stop': 'állj',
+      'primastem.free': 'robot szabad?', 'primastem.connected': 'robot csatlakoztatva?',
+      'primastem.forward': 'előre', 'primastem.back': 'hátra',
+      'primastem.left': 'balra', 'primastem.right': 'jobbra',
+      'primastem.ledLeft': 'bal', 'primastem.ledRight': 'jobb', 'primastem.both': 'mindkettő',
+      'primastem.red': 'piros', 'primastem.green': 'zöld', 'primastem.cyan': 'ciánkék'
+    },
+    ca: {
+      'primastem.connect': 'connecta el robot', 'primastem.disconnect': 'desconnecta el robot',
+      'primastem.drive': 'mou [DIR] [MM] mm', 'primastem.turn': 'gira [SIDE] [DEG] graus',
+      'primastem.led': 'LED [LEDSIDE] color [COLOR]', 'primastem.stop': 'atura',
+      'primastem.free': 'robot lliure?', 'primastem.connected': 'robot connectat?',
+      'primastem.forward': 'endavant', 'primastem.back': 'enrere',
+      'primastem.left': 'a l’esquerra', 'primastem.right': 'a la dreta',
+      'primastem.ledLeft': 'esquerre', 'primastem.ledRight': 'dret', 'primastem.both': 'tots dos',
+      'primastem.red': 'vermell', 'primastem.green': 'verd', 'primastem.cyan': 'cian'
+    },
+    gl: {
+      'primastem.connect': 'conectar o robot', 'primastem.disconnect': 'desconectar o robot',
+      'primastem.drive': 'mover [DIR] [MM] mm', 'primastem.turn': 'xirar [SIDE] [DEG] graos',
+      'primastem.led': 'LED [LEDSIDE] cor [COLOR]', 'primastem.stop': 'parar',
+      'primastem.free': 'robot libre?', 'primastem.connected': 'robot conectado?',
+      'primastem.forward': 'adiante', 'primastem.back': 'atrás',
+      'primastem.left': 'á esquerda', 'primastem.right': 'á dereita',
+      'primastem.ledLeft': 'esquerdo', 'primastem.ledRight': 'dereito', 'primastem.both': 'ambos',
+      'primastem.red': 'vermello', 'primastem.green': 'verde', 'primastem.cyan': 'cian'
+    },
+    eu: {
+      'primastem.connect': 'konektatu robota', 'primastem.disconnect': 'deskonektatu robota',
+      'primastem.drive': 'mugitu [DIR] [MM] mm', 'primastem.turn': 'biratu [SIDE] [DEG] gradu',
+      'primastem.led': 'LED [LEDSIDE] kolorea [COLOR]', 'primastem.stop': 'gelditu',
+      'primastem.free': 'robota libre?', 'primastem.connected': 'robota konektatuta?',
+      'primastem.forward': 'aurrera', 'primastem.back': 'atzera',
+      'primastem.left': 'ezkerrera', 'primastem.right': 'eskuinera',
+      'primastem.ledLeft': 'ezkerra', 'primastem.ledRight': 'eskuina', 'primastem.both': 'biak',
+      'primastem.red': 'gorria', 'primastem.green': 'berdea', 'primastem.cyan': 'ziana'
+    },
+    'es-419': {
+      'primastem.connect': 'conectar el robot', 'primastem.disconnect': 'desconectar el robot',
+      'primastem.drive': 'mover [DIR] [MM] mm', 'primastem.turn': 'girar [SIDE] [DEG] grados',
+      'primastem.led': 'LED [LEDSIDE] color [COLOR]', 'primastem.stop': 'parar',
+      'primastem.free': '¿robot libre?', 'primastem.connected': '¿robot conectado?',
+      'primastem.forward': 'adelante', 'primastem.back': 'atrás',
+      'primastem.left': 'a la izquierda', 'primastem.right': 'a la derecha',
+      'primastem.ledLeft': 'izquierdo', 'primastem.ledRight': 'derecho', 'primastem.both': 'ambos',
+      'primastem.red': 'rojo', 'primastem.green': 'verde', 'primastem.cyan': 'cian'
+    },
+    pt: {
+      'primastem.connect': 'ligar o robô', 'primastem.disconnect': 'desligar o robô',
+      'primastem.drive': 'andar [DIR] [MM] mm', 'primastem.turn': 'virar [SIDE] [DEG] graus',
+      'primastem.led': 'LED [LEDSIDE] cor [COLOR]', 'primastem.stop': 'parar',
+      'primastem.free': 'robô livre?', 'primastem.connected': 'robô ligado?',
+      'primastem.forward': 'para a frente', 'primastem.back': 'para trás',
+      'primastem.left': 'à esquerda', 'primastem.right': 'à direita',
+      'primastem.ledLeft': 'esquerdo', 'primastem.ledRight': 'direito', 'primastem.both': 'ambos',
+      'primastem.red': 'vermelho', 'primastem.green': 'verde', 'primastem.cyan': 'ciano'
+    },
+    ga: {
+      'primastem.connect': 'ceangail an róbat', 'primastem.disconnect': 'dícheangail an róbat',
+      'primastem.drive': 'tiomáin [DIR] [MM] mm', 'primastem.turn': 'cas [SIDE] [DEG] céim',
+      'primastem.led': 'LED [LEDSIDE] dath [COLOR]', 'primastem.stop': 'stad',
+      'primastem.free': 'róbat saor?', 'primastem.connected': 'róbat ceangailte?',
+      'primastem.forward': 'ar aghaidh', 'primastem.back': 'siar',
+      'primastem.left': 'ar chlé', 'primastem.right': 'ar dheis',
+      'primastem.ledLeft': 'clé', 'primastem.ledRight': 'deas', 'primastem.both': 'an dá cheann',
+      'primastem.red': 'dearg', 'primastem.green': 'glas', 'primastem.cyan': 'cian'
+    },
+    cy: {
+      'primastem.connect': 'cysylltu’r robot', 'primastem.disconnect': 'datgysylltu’r robot',
+      'primastem.drive': 'gyrru [DIR] [MM] mm', 'primastem.turn': 'troi [SIDE] [DEG] gradd',
+      'primastem.led': 'LED [LEDSIDE] lliw [COLOR]', 'primastem.stop': 'stopio',
+      'primastem.free': 'robot yn rhydd?', 'primastem.connected': 'robot wedi cysylltu?',
+      'primastem.forward': 'ymlaen', 'primastem.back': 'yn ôl',
+      'primastem.left': 'i’r chwith', 'primastem.right': 'i’r dde',
+      'primastem.ledLeft': 'chwith', 'primastem.ledRight': 'de', 'primastem.both': 'y ddau',
+      'primastem.red': 'coch', 'primastem.green': 'gwyrdd', 'primastem.cyan': 'gwyrddlas'
+    },
+    gd: {
+      'primastem.connect': 'ceangail an robot', 'primastem.disconnect': 'dì-cheangail an robot',
+      'primastem.drive': 'draibh [DIR] [MM] mm', 'primastem.turn': 'tionndaidh [SIDE] [DEG] ceum',
+      'primastem.led': 'LED [LEDSIDE] dath [COLOR]', 'primastem.stop': 'stad',
+      'primastem.free': 'robot saor?', 'primastem.connected': 'robot ceangailte?',
+      'primastem.forward': 'air adhart', 'primastem.back': 'air ais',
+      'primastem.left': 'gu clì', 'primastem.right': 'gu deas',
+      'primastem.ledLeft': 'clì', 'primastem.ledRight': 'deas', 'primastem.both': 'an dà chuid',
+      'primastem.red': 'dearg', 'primastem.green': 'uaine', 'primastem.cyan': 'saidhan'
+    },
+    af: {
+      'primastem.connect': 'koppel robot', 'primastem.disconnect': 'ontkoppel robot',
+      'primastem.drive': 'ry [DIR] [MM] mm', 'primastem.turn': 'draai [SIDE] [DEG] grade',
+      'primastem.led': 'LED [LEDSIDE] kleur [COLOR]', 'primastem.stop': 'stop',
+      'primastem.free': 'robot vry?', 'primastem.connected': 'robot gekoppel?',
+      'primastem.forward': 'vorentoe', 'primastem.back': 'agtertoe',
+      'primastem.left': 'links', 'primastem.right': 'regs',
+      'primastem.ledLeft': 'links', 'primastem.ledRight': 'regs', 'primastem.both': 'albei',
+      'primastem.red': 'rooi', 'primastem.green': 'groen', 'primastem.cyan': 'siaan'
+    },
+    id: {
+      'primastem.connect': 'hubungkan robot', 'primastem.disconnect': 'putuskan robot',
+      'primastem.drive': 'jalan [DIR] [MM] mm', 'primastem.turn': 'belok [SIDE] [DEG] derajat',
+      'primastem.led': 'LED [LEDSIDE] warna [COLOR]', 'primastem.stop': 'berhenti',
+      'primastem.free': 'robot bebas?', 'primastem.connected': 'robot terhubung?',
+      'primastem.forward': 'maju', 'primastem.back': 'mundur',
+      'primastem.left': 'kiri', 'primastem.right': 'kanan',
+      'primastem.ledLeft': 'kiri', 'primastem.ledRight': 'kanan', 'primastem.both': 'keduanya',
+      'primastem.red': 'merah', 'primastem.green': 'hijau', 'primastem.cyan': 'sian'
+    },
+    fil: {
+      'primastem.connect': 'ikonekta ang robot', 'primastem.disconnect': 'idiskonekta ang robot',
+      'primastem.drive': 'magmaneho [DIR] [MM] mm', 'primastem.turn': 'lumiko [SIDE] [DEG] degrees',
+      'primastem.led': 'LED [LEDSIDE] kulay [COLOR]', 'primastem.stop': 'tigil',
+      'primastem.free': 'robot libre?', 'primastem.connected': 'robot nakakonekta?',
+      'primastem.forward': 'pasulong', 'primastem.back': 'paatras',
+      'primastem.left': 'kaliwa', 'primastem.right': 'kanan',
+      'primastem.ledLeft': 'kaliwa', 'primastem.ledRight': 'kanan', 'primastem.both': 'pareho',
+      'primastem.red': 'pula', 'primastem.green': 'berde', 'primastem.cyan': 'asul-berde'
+    },
+    vi: {
+      'primastem.connect': 'kết nối robot', 'primastem.disconnect': 'ngắt kết nối robot',
+      'primastem.drive': 'chạy [DIR] [MM] mm', 'primastem.turn': 'quay [SIDE] [DEG] độ',
+      'primastem.led': 'LED [LEDSIDE] màu [COLOR]', 'primastem.stop': 'dừng',
+      'primastem.free': 'robot rảnh?', 'primastem.connected': 'robot đã kết nối?',
+      'primastem.forward': 'tiến', 'primastem.back': 'lùi',
+      'primastem.left': 'trái', 'primastem.right': 'phải',
+      'primastem.ledLeft': 'trái', 'primastem.ledRight': 'phải', 'primastem.both': 'cả hai',
+      'primastem.red': 'đỏ', 'primastem.green': 'xanh lá', 'primastem.cyan': 'xanh lơ'
+    },
+    th: {
+      'primastem.connect': 'เชื่อมต่อหุ่นยนต์', 'primastem.disconnect': 'ตัดการเชื่อมต่อหุ่นยนต์',
+      'primastem.drive': 'เคลื่อนที่ [DIR] [MM] มม.', 'primastem.turn': 'หมุน [SIDE] [DEG] องศา',
+      'primastem.led': 'LED [LEDSIDE] สี [COLOR]', 'primastem.stop': 'หยุด',
+      'primastem.free': 'หุ่นยนต์ว่าง?', 'primastem.connected': 'หุ่นยนต์เชื่อมต่อแล้ว?',
+      'primastem.forward': 'ไปข้างหน้า', 'primastem.back': 'ถอยหลัง',
+      'primastem.left': 'ซ้าย', 'primastem.right': 'ขวา',
+      'primastem.ledLeft': 'ซ้าย', 'primastem.ledRight': 'ขวา', 'primastem.both': 'ทั้งสอง',
+      'primastem.red': 'แดง', 'primastem.green': 'เขียว', 'primastem.cyan': 'ฟ้า'
+    },
+    hi: {
+      'primastem.connect': 'रोबोट कनेक्ट करें', 'primastem.disconnect': 'रोबोट डिस्कनेक्ट करें',
+      'primastem.drive': '[DIR] [MM] मिमी चलें', 'primastem.turn': '[SIDE] [DEG] डिग्री मुड़ें',
+      'primastem.led': 'LED [LEDSIDE] रंग [COLOR]', 'primastem.stop': 'रुको',
+      'primastem.free': 'रोबोट खाली?', 'primastem.connected': 'रोबोट कनेक्ट?',
+      'primastem.forward': 'आगे', 'primastem.back': 'पीछे',
+      'primastem.left': 'बाएं', 'primastem.right': 'दाएं',
+      'primastem.ledLeft': 'बायां', 'primastem.ledRight': 'दायां', 'primastem.both': 'दोनों',
+      'primastem.red': 'लाल', 'primastem.green': 'हरा', 'primastem.cyan': 'सियान'
+    },
+    bn: {
+      'primastem.connect': 'রোবট সংযোগ করুন', 'primastem.disconnect': 'রোবট বিচ্ছিন্ন করুন',
+      'primastem.drive': '[DIR] [MM] মিমি চলুন', 'primastem.turn': '[SIDE] [DEG] ডিগ্রি ঘুরুন',
+      'primastem.led': 'LED [LEDSIDE] রঙ [COLOR]', 'primastem.stop': 'থামো',
+      'primastem.free': 'রোবট মুক্ত?', 'primastem.connected': 'রোবট সংযুক্ত?',
+      'primastem.forward': 'সামনে', 'primastem.back': 'পিছনে',
+      'primastem.left': 'বাঁদিকে', 'primastem.right': 'ডানদিকে',
+      'primastem.ledLeft': 'বাম', 'primastem.ledRight': 'ডান', 'primastem.both': 'উভয়',
+      'primastem.red': 'লাল', 'primastem.green': 'সবুজ', 'primastem.cyan': 'সায়ান'
+    },
+    he: {
+      'primastem.connect': 'חבר רובוט', 'primastem.disconnect': 'נתק רובוט',
+      'primastem.drive': 'נסע [DIR] [MM] מ"מ', 'primastem.turn': 'פנה [SIDE] [DEG] מעלות',
+      'primastem.led': 'LED [LEDSIDE] צבע [COLOR]', 'primastem.stop': 'עצור',
+      'primastem.free': 'רובוט פנוי?', 'primastem.connected': 'רובוט מחובר?',
+      'primastem.forward': 'קדימה', 'primastem.back': 'אחורה',
+      'primastem.left': 'שמאלה', 'primastem.right': 'ימינה',
+      'primastem.ledLeft': 'שמאל', 'primastem.ledRight': 'ימין', 'primastem.both': 'שניהם',
+      'primastem.red': 'אדום', 'primastem.green': 'ירוק', 'primastem.cyan': 'תכלת'
+    },
+    ar: {
+      'primastem.connect': 'توصيل الروبوت', 'primastem.disconnect': 'فصل الروبوت',
+      'primastem.drive': 'تحرك [DIR] [MM] مم', 'primastem.turn': 'استدر [SIDE] [DEG] درجة',
+      'primastem.led': 'LED [LEDSIDE] لون [COLOR]', 'primastem.stop': 'توقف',
+      'primastem.free': 'الروبوت متاح؟', 'primastem.connected': 'الروبوت متصل؟',
+      'primastem.forward': 'للأمام', 'primastem.back': 'للخلف',
+      'primastem.left': 'يسار', 'primastem.right': 'يمين',
+      'primastem.ledLeft': 'يسار', 'primastem.ledRight': 'يمين', 'primastem.both': 'كلاهما',
+      'primastem.red': 'أحمر', 'primastem.green': 'أخضر', 'primastem.cyan': 'سماوي'
+    },
+    fa: {
+      'primastem.connect': 'اتصال ربات', 'primastem.disconnect': 'قطع ربات',
+      'primastem.drive': 'حرکت [DIR] [MM] میلی‌متر', 'primastem.turn': 'چرخش [SIDE] [DEG] درجه',
+      'primastem.led': 'LED [LEDSIDE] رنگ [COLOR]', 'primastem.stop': 'توقف',
+      'primastem.free': 'ربات آزاد؟', 'primastem.connected': 'ربات متصل؟',
+      'primastem.forward': 'جلو', 'primastem.back': 'عقب',
+      'primastem.left': 'چپ', 'primastem.right': 'راست',
+      'primastem.ledLeft': 'چپ', 'primastem.ledRight': 'راست', 'primastem.both': 'هر دو',
+      'primastem.red': 'قرمز', 'primastem.green': 'سبز', 'primastem.cyan': 'فیروزه‌ای'
+    },
+    ka: {
+      'primastem.connect': 'რობოტის დაკავშირება', 'primastem.disconnect': 'რობოტის გათიშვა',
+      'primastem.drive': 'იარე [DIR] [MM] მმ', 'primastem.turn': 'მოტრიალდი [SIDE] [DEG] გრადუსი',
+      'primastem.led': 'LED [LEDSIDE] ფერი [COLOR]', 'primastem.stop': 'გაჩერდი',
+      'primastem.free': 'რობოტი თავისუფალია?', 'primastem.connected': 'რობოტი დაკავშირებულია?',
+      'primastem.forward': 'წინ', 'primastem.back': 'უკან',
+      'primastem.left': 'მარცხნივ', 'primastem.right': 'მარჯვნივ',
+      'primastem.ledLeft': 'მარცხენა', 'primastem.ledRight': 'მარჯვენა', 'primastem.both': 'ორივე',
+      'primastem.red': 'წითელი', 'primastem.green': 'მწვანე', 'primastem.cyan': 'ცისფერი'
+    },
+    hy: {
+      'primastem.connect': 'միացնել ռոբոտը', 'primastem.disconnect': 'անջատել ռոբոտը',
+      'primastem.drive': 'գնալ [DIR] [MM] մմ', 'primastem.turn': 'շրջվել [SIDE] [DEG] աստիճան',
+      'primastem.led': 'LED [LEDSIDE] գույն [COLOR]', 'primastem.stop': 'կանգ',
+      'primastem.free': 'ռոբոտն ազատ է?', 'primastem.connected': 'ռոբոտը միացված է?',
+      'primastem.forward': 'առաջ', 'primastem.back': 'հետ',
+      'primastem.left': 'ձախ', 'primastem.right': 'աջ',
+      'primastem.ledLeft': 'ձախ', 'primastem.ledRight': 'աջ', 'primastem.both': 'երկուսն էլ',
+      'primastem.red': 'կարմիր', 'primastem.green': 'կանաչ', 'primastem.cyan': 'երկնագույն'
+    },
+    az: {
+      'primastem.connect': 'robotu qoş', 'primastem.disconnect': 'robotu ayır',
+      'primastem.drive': '[DIR] [MM] mm get', 'primastem.turn': '[SIDE] [DEG] dərəcə dön',
+      'primastem.led': 'LED [LEDSIDE] rəng [COLOR]', 'primastem.stop': 'dayan',
+      'primastem.free': 'robot boşdur?', 'primastem.connected': 'robot qoşulub?',
+      'primastem.forward': 'irəli', 'primastem.back': 'geri',
+      'primastem.left': 'sola', 'primastem.right': 'sağa',
+      'primastem.ledLeft': 'sol', 'primastem.ledRight': 'sağ', 'primastem.both': 'hər ikisi',
+      'primastem.red': 'qırmızı', 'primastem.green': 'yaşıl', 'primastem.cyan': 'firuzəyi'
+    },
+    kk: {
+      'primastem.connect': 'роботты қосу', 'primastem.disconnect': 'роботты ажырату',
+      'primastem.drive': '[DIR] [MM] мм жүру', 'primastem.turn': '[SIDE] [DEG] градус бұрылу',
+      'primastem.led': 'LED [LEDSIDE] түс [COLOR]', 'primastem.stop': 'тоқта',
+      'primastem.free': 'робот бос па?', 'primastem.connected': 'робот қосылды ма?',
+      'primastem.forward': 'алға', 'primastem.back': 'артқа',
+      'primastem.left': 'солға', 'primastem.right': 'оңға',
+      'primastem.ledLeft': 'сол', 'primastem.ledRight': 'оң', 'primastem.both': 'екеуі',
+      'primastem.red': 'қызыл', 'primastem.green': 'жасыл', 'primastem.cyan': 'көгілдір'
+    },
+    sw: {
+      'primastem.connect': 'unganisha roboti', 'primastem.disconnect': 'tenganisha roboti',
+      'primastem.drive': 'enda [DIR] mm [MM]', 'primastem.turn': 'geuka [SIDE] digrii [DEG]',
+      'primastem.led': 'LED [LEDSIDE] rangi [COLOR]', 'primastem.stop': 'simama',
+      'primastem.free': 'roboti iko huru?', 'primastem.connected': 'roboti imeunganishwa?',
+      'primastem.forward': 'mbele', 'primastem.back': 'nyuma',
+      'primastem.left': 'kushoto', 'primastem.right': 'kulia',
+      'primastem.ledLeft': 'kushoto', 'primastem.ledRight': 'kulia', 'primastem.both': 'zote mbili',
+      'primastem.red': 'nyekundu', 'primastem.green': 'kijani', 'primastem.cyan': 'samawati'
+    },
+    eo: {
+      'primastem.connect': 'konekti roboton', 'primastem.disconnect': 'malkonekti roboton',
+      'primastem.drive': 'veturi [DIR] [MM] mm', 'primastem.turn': 'turni [SIDE] [DEG] gradojn',
+      'primastem.led': 'LED [LEDSIDE] koloro [COLOR]', 'primastem.stop': 'halti',
+      'primastem.free': 'roboto libera?', 'primastem.connected': 'roboto konektita?',
+      'primastem.forward': 'antaŭen', 'primastem.back': 'malantaŭen',
+      'primastem.left': 'maldekstren', 'primastem.right': 'dekstren',
+      'primastem.ledLeft': 'maldekstra', 'primastem.ledRight': 'dekstra', 'primastem.both': 'ambaŭ',
+      'primastem.red': 'ruĝa', 'primastem.green': 'verda', 'primastem.cyan': 'cejana'
+    },
+    'zh-tw': {
+      'primastem.connect': '連接機器人', 'primastem.disconnect': '中斷機器人',
+      'primastem.drive': '[DIR]行駛 [MM] 毫米', 'primastem.turn': '向[SIDE]轉 [DEG] 度',
+      'primastem.led': 'LED [LEDSIDE] 顏色 [COLOR]', 'primastem.stop': '停止',
+      'primastem.free': '機器人空閒？', 'primastem.connected': '機器人已連接？',
+      'primastem.forward': '前進', 'primastem.back': '後退',
+      'primastem.left': '左', 'primastem.right': '右',
+      'primastem.ledLeft': '左', 'primastem.ledRight': '右', 'primastem.both': '兩個',
+      'primastem.red': '紅色', 'primastem.green': '綠色', 'primastem.cyan': '青色'
     }
   };
   if (Scratch.translate && typeof Scratch.translate.setup === 'function') {

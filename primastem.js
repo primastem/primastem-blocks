@@ -22,6 +22,7 @@
       'primastem.connect': 'connecter le robot', 'primastem.disconnect': 'déconnecter le robot',
       'primastem.drive': 'rouler [DIR] de [MM] mm', 'primastem.turn': 'tourner [SIDE] de [DEG] degrés',
       'primastem.led': 'LED [LEDSIDE] couleur [COLOR]', 'primastem.stop': 'stop',
+      'primastem.sound': 'jouer le son [N]',
       'primastem.free': 'robot libre ?', 'primastem.connected': 'robot connecté ?',
       'primastem.forward': 'en avant', 'primastem.back': 'en arrière',
       'primastem.left': 'à gauche', 'primastem.right': 'à droite',
@@ -32,6 +33,7 @@
       'primastem.connect': 'Roboter verbinden', 'primastem.disconnect': 'Roboter trennen',
       'primastem.drive': 'fahre [DIR] um [MM] mm', 'primastem.turn': 'drehe [SIDE] um [DEG] Grad',
       'primastem.led': 'LED [LEDSIDE] Farbe [COLOR]', 'primastem.stop': 'stopp',
+      'primastem.sound': 'Ton [N] abspielen',
       'primastem.free': 'Roboter frei?', 'primastem.connected': 'Roboter verbunden?',
       'primastem.forward': 'vorwärts', 'primastem.back': 'rückwärts',
       'primastem.left': 'links', 'primastem.right': 'rechts',
@@ -42,6 +44,7 @@
       'primastem.connect': 'conectar el robot', 'primastem.disconnect': 'desconectar el robot',
       'primastem.drive': 'mover [DIR] [MM] mm', 'primastem.turn': 'girar [SIDE] [DEG] grados',
       'primastem.led': 'LED [LEDSIDE] color [COLOR]', 'primastem.stop': 'parar',
+      'primastem.sound': 'reproducir sonido [N]',
       'primastem.free': '¿robot libre?', 'primastem.connected': '¿robot conectado?',
       'primastem.forward': 'adelante', 'primastem.back': 'atrás',
       'primastem.left': 'a la izquierda', 'primastem.right': 'a la derecha',
@@ -52,6 +55,7 @@
       'primastem.connect': 'connetti il robot', 'primastem.disconnect': 'disconnetti il robot',
       'primastem.drive': 'vai [DIR] di [MM] mm', 'primastem.turn': 'gira [SIDE] di [DEG] gradi',
       'primastem.led': 'LED [LEDSIDE] colore [COLOR]', 'primastem.stop': 'ferma',
+      'primastem.sound': 'riproduci suono [N]',
       'primastem.free': 'robot libero?', 'primastem.connected': 'robot connesso?',
       'primastem.forward': 'avanti', 'primastem.back': 'indietro',
       'primastem.left': 'a sinistra', 'primastem.right': 'a destra',
@@ -62,6 +66,7 @@
       'primastem.connect': 'conectar o robô', 'primastem.disconnect': 'desconectar o robô',
       'primastem.drive': 'andar [DIR] [MM] mm', 'primastem.turn': 'virar [SIDE] [DEG] graus',
       'primastem.led': 'LED [LEDSIDE] cor [COLOR]', 'primastem.stop': 'parar',
+      'primastem.sound': 'tocar som [N]',
       'primastem.free': 'robô livre?', 'primastem.connected': 'robô conectado?',
       'primastem.forward': 'para frente', 'primastem.back': 'para trás',
       'primastem.left': 'à esquerda', 'primastem.right': 'à direita',
@@ -82,6 +87,7 @@
       'primastem.connect': 'подключить робота', 'primastem.disconnect': 'отключить робота',
       'primastem.drive': 'ехать [DIR] на [MM] мм', 'primastem.turn': 'повернуть [SIDE] на [DEG] °',
       'primastem.led': 'LED [LEDSIDE] цвет [COLOR]', 'primastem.stop': 'стоп',
+      'primastem.sound': 'играть звук [N]',
       'primastem.free': 'робот свободен?', 'primastem.connected': 'робот подключён?',
       'primastem.forward': 'вперёд', 'primastem.back': 'назад',
       'primastem.left': 'влево', 'primastem.right': 'вправо',
@@ -372,6 +378,7 @@
       'primastem.connect': 'conectar el robot', 'primastem.disconnect': 'desconectar el robot',
       'primastem.drive': 'mover [DIR] [MM] mm', 'primastem.turn': 'girar [SIDE] [DEG] grados',
       'primastem.led': 'LED [LEDSIDE] color [COLOR]', 'primastem.stop': 'parar',
+      'primastem.sound': 'reproducir sonido [N]',
       'primastem.free': '¿robot libre?', 'primastem.connected': '¿robot conectado?',
       'primastem.forward': 'adelante', 'primastem.back': 'atrás',
       'primastem.left': 'a la izquierda', 'primastem.right': 'a la derecha',
@@ -619,6 +626,14 @@
     return n;
   }
 
+  // sound index 0..998 — firmware plays /spiffs/x%03d.mp3 and rejects main >= 999
+  function clampSound(n) {
+    n = Math.floor(Number(n));
+    if (!isFinite(n) || n < 0) n = 0;
+    if (n > 998) n = 998;
+    return n;
+  }
+
   const code = (ch) => ch.charCodeAt(0);
 
   const DEBUG = false;
@@ -759,6 +774,11 @@
       return this._sendBlocking(CMD.led, code(diode), code(color));
     }
 
+    playSound(args) {
+      // sound 0x04: main = numeric index 0..998, second = 0; blocking (busy/free)
+      return this._sendBlocking(CMD.sound, clampSound(args.N), 0);
+    }
+
     stop() {
       const ws = this._waiters.splice(0);
       ws.forEach((w) => w.resolve());
@@ -803,6 +823,14 @@
             arguments: {
               LEDSIDE: { type: Scratch.ArgumentType.STRING, menu: 'LEDSIDE', defaultValue: 'b' },
               COLOR: { type: Scratch.ArgumentType.STRING, menu: 'COLOR', defaultValue: 'r' }
+            }
+          },
+          {
+            opcode: 'playSound',
+            blockType: Scratch.BlockType.COMMAND,
+            text: t('sound', 'play sound [N]'),
+            arguments: {
+              N: { type: Scratch.ArgumentType.NUMBER, defaultValue: 0 }
             }
           },
           { opcode: 'stop', blockType: Scratch.BlockType.COMMAND, text: t('stop', 'stop') },

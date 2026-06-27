@@ -9,6 +9,7 @@ A Scratch (TurboWarp) extension that controls the physical **PrimaSTEM** robot o
 - 🤖 Connect to a `ROBOT*` device straight from the browser
 - 🚗 Drive forward / back by millimetres, turn left / right by degrees
 - 💡 LED control (left / right / both; red / green / cyan)
+- 🔊 Play a numbered sound (0–998) stored on the robot
 - ⛔ Emergency stop
 - ⏳ Blocking commands — the next block waits until the robot finishes the current one
 
@@ -21,6 +22,7 @@ A Scratch (TurboWarp) extension that controls the physical **PrimaSTEM** robot o
 | drive forward / back by N mm | Drive a distance in millimetres |
 | turn left / right by N° | Turn by an angle in degrees |
 | set LED side, color | Set the LED color on the left / right / both diodes |
+| play sound N | Play sound `x000`–`x998` stored on the robot (blocking) |
 | stop | Emergency stop (interrupts immediately) |
 | robot free? | Boolean — is the robot idle? |
 | robot connected? | Boolean — is it connected? |
@@ -82,6 +84,7 @@ npm test   # runs the packet-encoder self-test
 - 🤖 Подключение к устройству `ROBOT*` прямо из браузера
 - 🚗 Езда вперёд / назад в миллиметрах, поворот влево / вправо в градусах
 - 💡 Управление LED (левый / правый / оба; красный / зелёный / голубой)
+- 🔊 Проиграть звук по номеру (0–998) из памяти робота
 - ⛔ Аварийный стоп
 - ⏳ Блокирующие команды — следующий блок ждёт, пока робот завершит текущий
 
@@ -94,6 +97,7 @@ npm test   # runs the packet-encoder self-test
 | ехать вперёд / назад на N мм | Проехать расстояние в миллиметрах |
 | повернуть влево / вправо на N° | Повернуть на угол в градусах |
 | LED сторона, цвет | Цвет LED на левом / правом / обоих диодах |
+| играть звук N | Проиграть звук `x000`–`x998` из памяти робота (блокирующая) |
 | стоп | Аварийный стоп (прерывает мгновенно) |
 | робот свободен? | Boolean — робот не занят? |
 | робот подключён? | Boolean — подключён? |

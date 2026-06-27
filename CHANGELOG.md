@@ -2,6 +2,10 @@
 
 **English** · [Русский](#русский)
 
+## [Unreleased]
+
+- Block: **play sound N** — plays a numbered sound (`x000`–`x998`) stored on the robot. Maps to command `0x04`, blocking (busy → free). Index clamped to 0–998. Labels translated for fr / de / es / it / pt-br / ru (other locales fall back to English).
+
 ## [0.1.0] — 2026-06-27
 
 First working version, verified on real hardware.
@@ -17,6 +21,10 @@ First working version, verified on real hardware.
 # Русский
 
 [English](#changelog--история-версий) · **Русский**
+
+## [Unreleased]
+
+- Блок: **играть звук N** — проигрывает звук по номеру (`x000`–`x998`) из памяти робота. Команда `0x04`, блокирующая (busy → free). Индекс ограничен 0–998. Подписи переведены на fr / de / es / it / pt-br / ru (остальные локали — фолбэк на английский).
 
 ## [0.1.0] — 2026-06-27
 

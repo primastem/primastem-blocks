@@ -38,7 +38,7 @@ function buildPacket(type, main, second) {
 | move | `0x02` | direction ASCII | distance / angle | yes |
 | led | `0x03` | diode ASCII | color ASCII | yes |
 | break (stop) | `0xFF` | 0 | 0 | no |
-| sound | `0x04` | index 0..998 | — | yes (backlog) |
+| sound | `0x04` | index 0..998 | 0 | yes |
 | conf | `0x05` | — | — | (backlog) |
 
 ### move (`0x02`)
@@ -50,6 +50,12 @@ function buildPacket(type, main, second) {
 - main = diode ASCII. **WARNING — firmware mapping is swapped:** left = `'r'`, right = `'l'`, both = `'b'`.
 - second = color ASCII: `'r'` red, `'g'` green, `'b'` cyan.
 - Example: both red → `03 62 00 00 00 72 00 00 00`.
+
+### sound (`0x04`)
+- main = numeric sound index `0..998` (u32, **not** ASCII). Firmware plays `/spiffs/x%03d.mp3`; `main >= 999` is rejected.
+- second = 0.
+- Blocking — sends BUSY on start, FREE when the clip finishes.
+- Example: sound 5 → `04 05 00 00 00 00 00 00 00`.
 
 ### break (`0xFF`)
 - `FF 00 00 00 00 00 00 00 00`. Interrupts the current operation, does not wait.
@@ -106,7 +112,7 @@ function buildPacket(type, main, second) {
 | move | `0x02` | направление ASCII | дистанция / угол | да |
 | led | `0x03` | диод ASCII | цвет ASCII | да |
 | break (стоп) | `0xFF` | 0 | 0 | нет |
-| sound | `0x04` | индекс 0..998 | — | да (backlog) |
+| sound | `0x04` | индекс 0..998 | 0 | да |
 | conf | `0x05` | — | — | (backlog) |
 
 ### move (`0x02`)
@@ -118,6 +124,12 @@ function buildPacket(type, main, second) {
 - main = диод ASCII. **ВНИМАНИЕ — маппинг прошивки вывернут:** левый = `'r'`, правый = `'l'`, оба = `'b'`.
 - second = цвет ASCII: `'r'` красный, `'g'` зелёный, `'b'` голубой.
 - Пример: оба красный → `03 62 00 00 00 72 00 00 00`.
+
+### sound (`0x04`)
+- main = числовой индекс звука `0..998` (u32, **не** ASCII). Прошивка играет `/spiffs/x%03d.mp3`; `main >= 999` отклоняется.
+- second = 0.
+- Блокирующая — BUSY при старте, FREE по завершении клипа.
+- Пример: звук 5 → `04 05 00 00 00 00 00 00 00`.
 
 ### break (`0xFF`)
 - `FF 00 00 00 00 00 00 00 00`. Прерывает текущую операцию, не ждёт.

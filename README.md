@@ -9,7 +9,7 @@ A Scratch (TurboWarp) extension that controls the physical **PrimaSTEM** robot o
 - 🤖 Connect to a `ROBOT*` device straight from the browser
 - 🚗 Drive forward / back by millimetres, turn left / right by degrees
 - 💡 LED control (left / right / both; red / green / cyan)
-- 🔊 Play a numbered sound (0–998) stored on the robot
+- 🔊 Play a numbered sound stored on the robot (files start at `x005`)
 - ⛔ Emergency stop
 - ⏳ Blocking commands — the next block waits until the robot finishes the current one
 
@@ -84,7 +84,7 @@ npm test   # runs the packet-encoder self-test
 - 🤖 Подключение к устройству `ROBOT*` прямо из браузера
 - 🚗 Езда вперёд / назад в миллиметрах, поворот влево / вправо в градусах
 - 💡 Управление LED (левый / правый / оба; красный / зелёный / голубой)
-- 🔊 Проиграть звук по номеру (0–998) из памяти робота
+- 🔊 Проиграть звук по номеру из памяти робота (файлы с `x005`)
 - ⛔ Аварийный стоп
 - ⏳ Блокирующие команды — следующий блок ждёт, пока робот завершит текущий
 

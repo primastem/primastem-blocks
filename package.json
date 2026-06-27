@@ -1,0 +1,15 @@
+{
+  "name": "primastem-blocks",
+  "version": "0.1.0",
+  "description": "Расширение Scratch (TurboWarp) для управления роботом PrimaSTEM по Web Bluetooth",
+  "main": "primastem.js",
+  "scripts": {
+    "test": "node test/buildPacket.test.js"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/primastem/primastem-blocks"
+  },
+  "keywords": ["scratch", "turbowarp", "primastem", "robot", "bluetooth", "ble", "education"]
+}

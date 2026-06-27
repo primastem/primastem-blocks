@@ -1,0 +1,141 @@
+# PrimaSTEM Blocks
+
+**English** · [Русский](#русский)
+
+A Scratch (TurboWarp) extension that controls the physical **PrimaSTEM** robot over **Web Bluetooth** — no app install, no Scratch Link. Same BLE protocol as the official panel [control.primastem.com](https://control.primastem.com).
+
+## Features
+
+- 🤖 Connect to a `ROBOT*` device straight from the browser
+- 🚗 Drive forward / back by millimetres, turn left / right by degrees
+- 💡 LED control (left / right / both; red / green / cyan)
+- ⛔ Emergency stop
+- ⏳ Blocking commands — the next block waits until the robot finishes the current one
+
+## Blocks
+
+| Block | What it does |
+|---|---|
+| connect robot | Open the device picker and connect over BLE |
+| disconnect robot | Close the connection |
+| drive forward / back by N mm | Drive a distance in millimetres |
+| turn left / right by N° | Turn by an angle in degrees |
+| set LED side, color | Set the LED color on the left / right / both diodes |
+| stop | Emergency stop (interrupts immediately) |
+| robot free? | Boolean — is the robot idle? |
+| robot connected? | Boolean — is it connected? |
+
+> The current build's on-screen block labels are in Russian. English localization is planned.
+
+## Requirements
+
+- **Chrome / Edge** on desktop, Android, or Chromebook (Web Bluetooth).
+- **HTTPS or `localhost`** — Web Bluetooth needs a secure context.
+- ⚠️ **iOS Safari is not supported** (no Web Bluetooth). On iPhone / iPad use the [Bluefy](https://apps.apple.com/app/bluefy-web-ble-browser/id1492822055) browser.
+
+## Quick start
+
+1. Open <https://turbowarp.org/editor>.
+2. Bottom-left → **Add Extension** → **Custom Extension**.
+3. **File** tab → choose `primastem.js`.
+4. Tick ✅ **Run extension without sandbox** (required — Web Bluetooth only works unsandboxed).
+5. **Load**. The **PrimaSTEM Robot** category appears in the block palette.
+
+Then build a script (block labels shown in English here for clarity):
+
+```
+when green flag clicked
+  connect robot          ← pick your ROBOT* device
+  drive forward 200 mm
+  turn right 90°
+  set LED both green
+```
+
+## How it works
+
+- **Unsandboxed extension.** TurboWarp runs unsandboxed extensions as a plain `<script>` in the main window, so `navigator.bluetooth` is available (Scratch's normal sandboxed extensions run in a Web Worker, where Web Bluetooth is blocked).
+- **Blocking commands.** Drive / turn / LED return a Promise that resolves when the robot reports `free`, so the next block waits.
+- **Serialized BLE writes.** Writes are queued so the next one starts only after the previous is acknowledged.
+
+Protocol details: [docs/PROTOCOL.md](docs/PROTOCOL.md).
+
+## Development
+
+```bash
+npm test   # runs the packet-encoder self-test
+```
+
+## License
+
+[MIT](LICENSE) © 2026 PrimaSTEM
+
+---
+
+# Русский
+
+[English](#primastem-blocks) · **Русский**
+
+Расширение Scratch (TurboWarp) для управления физическим роботом **PrimaSTEM** по **Web Bluetooth** — без установки приложений, без Scratch Link. Тот же BLE-протокол, что и у официальной панели [control.primastem.com](https://control.primastem.com).
+
+## Возможности
+
+- 🤖 Подключение к устройству `ROBOT*` прямо из браузера
+- 🚗 Езда вперёд / назад в миллиметрах, поворот влево / вправо в градусах
+- 💡 Управление LED (левый / правый / оба; красный / зелёный / голубой)
+- ⛔ Аварийный стоп
+- ⏳ Блокирующие команды — следующий блок ждёт, пока робот завершит текущий
+
+## Блоки
+
+| Блок | Что делает |
+|---|---|
+| подключить робота | Открыть выбор устройства и подключиться по BLE |
+| отключить робота | Закрыть соединение |
+| ехать вперёд / назад на N мм | Проехать расстояние в миллиметрах |
+| повернуть влево / вправо на N° | Повернуть на угол в градусах |
+| LED сторона, цвет | Цвет LED на левом / правом / обоих диодах |
+| стоп | Аварийный стоп (прерывает мгновенно) |
+| робот свободен? | Boolean — робот не занят? |
+| робот подключён? | Boolean — подключён? |
+
+## Требования
+
+- **Chrome / Edge** на desktop, Android или Chromebook (Web Bluetooth).
+- **HTTPS или `localhost`** — Web Bluetooth требует защищённый контекст.
+- ⚠️ **iOS Safari не поддерживается** (нет Web Bluetooth). На iPhone / iPad — браузер [Bluefy](https://apps.apple.com/app/bluefy-web-ble-browser/id1492822055).
+
+## Быстрый старт
+
+1. Открыть <https://turbowarp.org/editor>.
+2. Слева внизу → **Добавить расширение** → **Custom Extension**.
+3. Вкладка **File** → выбрать `primastem.js`.
+4. Поставить ✅ **Run extension without sandbox** (обязательно — Web Bluetooth работает только вне песочницы).
+5. **Load**. Слева появится категория **PrimaSTEM Robot**.
+
+Затем собрать скрипт:
+
+```
+когда зелёный флаг нажат
+  подключить робота        ← выбрать своё устройство ROBOT*
+  ехать вперёд на 200 мм
+  повернуть вправо на 90°
+  LED оба зелёный
+```
+
+## Как это работает
+
+- **Unsandboxed-расширение.** TurboWarp запускает unsandboxed-расширения как обычный `<script>` в главном окне, поэтому доступен `navigator.bluetooth` (обычные расширения Scratch работают в Web Worker, где Web Bluetooth заблокирован).
+- **Блокирующие команды.** Ехать / повернуть / LED возвращают Promise, который резолвится по сигналу `free` от робота — следующий блок ждёт.
+- **Сериализованные BLE-записи.** Записи в очереди: следующая стартует только после подтверждения предыдущей.
+
+Детали протокола: [docs/PROTOCOL.md](docs/PROTOCOL.md).
+
+## Разработка
+
+```bash
+npm test   # запускает самотест энкодера пакетов
+```
+
+## Лицензия
+
+[MIT](LICENSE) © 2026 PrimaSTEM

@@ -633,6 +633,7 @@
   const CMD = { log: 0x01, move: 0x02, led: 0x03, sound: 0x04, conf: 0x05, lvl: 0x06, name: 0xAA, break: 0xFF };
 
   const WATCHDOG_MS = 15000; // safety, as in the original, if a 'free' notify is lost
+  const WRITE_TIMEOUT_MS = 2000; // a single GATT write must never deadlock the serial queue
 
   // 9 bytes, little-endian: [type:u8][main:u32][second:u32]
   function buildPacket(type, main, second) {
@@ -733,17 +734,40 @@
       }
     }
 
+    // One BLE write. Prefer write-WITHOUT-response: it never waits for a write-response
+    // ACK from the robot, so a missing/late ACK can't stall anything (the busy/free notify
+    // paces moves, not the write ACK). This matches the reliable control.primastem.com app.
+    _rawWrite(buf) {
+      const ch = this._char;
+      if (ch.properties && ch.properties.writeWithoutResponse && ch.writeValueWithoutResponse) {
+        return ch.writeValueWithoutResponse(buf);
+      }
+      if (ch.writeValueWithResponse) return ch.writeValueWithResponse(buf);
+      return ch.writeValue(buf);
+    }
+
     _write(buf) {
-      // Queue every write — the next GATT write starts only after the previous one is acked.
-      // Without this, two quick LED commands cause "GATT operation already in progress", the
-      // Promise resolves early and commands get reordered/dropped.
+      // Serialize writes — the next GATT write starts only after the previous settles.
+      // Without this, two quick commands cause "GATT operation already in progress" and
+      // get reordered/dropped. CRITICAL: a write that never settles (e.g. a lost
+      // write-response ACK with writeValueWithResponse) would otherwise deadlock the whole
+      // queue forever — every later command waits on it and the robot freezes until a
+      // reconnect resets _gattQueue. So bound each write with a timeout.
       const attempt = async () => {
         if (!this._char) throw new Error('Robot not connected');
         dlog('TX ->', hex(buf));
-        if (this._char.writeValueWithResponse) await this._char.writeValueWithResponse(buf);
-        else await this._char.writeValue(buf);
+        let to;
+        try {
+          await Promise.race([
+            this._rawWrite(buf),
+            new Promise((_, rej) => { to = setTimeout(() => rej(new Error('GATT write timeout')), WRITE_TIMEOUT_MS); })
+          ]);
+        } finally {
+          clearTimeout(to);
+        }
       };
-      const queued = this._gattQueue.then(attempt);
+      // Chain on the previous write but always advance, even if it rejected/timed out.
+      const queued = this._gattQueue.then(attempt, attempt);
       this._gattQueue = queued.catch(() => {});
       return queued;
     }

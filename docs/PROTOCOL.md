@@ -13,7 +13,7 @@ Source of truth: `index.html` from [primastem/control](https://github.com/primas
 | State (notify) | `bd9e1632-0102-4d63-ad5f-27f115379843` |
 
 - Device filter: `namePrefix: 'ROBOT'`, `optionalServices: [SERVICE]`.
-- Write: `writeValueWithResponse` (fallback `writeValue`).
+- Write: `writeValueWithoutResponse` when the characteristic supports it (no ACK round-trip), else `writeValueWithResponse`, else `writeValue`.
 - **State notify** — 1 byte: `0x01` = BUSY, `0x00` = FREE.
 
 ## Packet format
@@ -67,9 +67,10 @@ function buildPacket(type, main, second) {
 
 ## Pitfalls (important)
 
-1. **GATT write race:** two `writeValueWithResponse` calls back-to-back without awaiting the first → `"GATT operation already in progress"`, commands lost / reordered. Fix: a write queue (`_gattQueue`) — the next write starts only after the previous is acknowledged.
-2. **Single BLE connection:** the ESP32 holds one connection — you cannot run control.primastem.com and Scratch at the same time.
-3. **Swapped LED diode mapping** — left = `'r'`, right = `'l'`, both = `'b'` (see above).
+1. **GATT write race:** two writes back-to-back without awaiting the first → `"GATT operation already in progress"`, commands lost / reordered. Fix: a serial write queue (`_gattQueue`).
+2. **Write-queue deadlock — don't depend on the write ACK:** if the queue awaits `writeValueWithResponse` and a write-response ACK is lost (e.g. during a motor voltage sag), that write never settles and the **whole queue deadlocks forever** — the robot freezes with no movement until a reconnect resets `_gattQueue`. Fix: prefer `writeValueWithoutResponse` (no ACK dependency; the busy/free notify paces moves) and bound every write with a timeout so a stuck write can't block the queue.
+3. **Single BLE connection:** the ESP32 holds one connection — you cannot run control.primastem.com and Scratch at the same time.
+4. **Swapped LED diode mapping** — left = `'r'`, right = `'l'`, both = `'b'` (see above).
 
 ---
 
@@ -88,7 +89,7 @@ function buildPacket(type, main, second) {
 | State (notify) | `bd9e1632-0102-4d63-ad5f-27f115379843` |
 
 - Фильтр устройства: `namePrefix: 'ROBOT'`, `optionalServices: [SERVICE]`.
-- Запись: `writeValueWithResponse` (fallback `writeValue`).
+- Запись: `writeValueWithoutResponse`, если характеристика поддерживает (без ожидания ACK), иначе `writeValueWithResponse`, иначе `writeValue`.
 - **State notify** — 1 байт: `0x01` = BUSY, `0x00` = FREE.
 
 ## Формат пакета
@@ -142,6 +143,7 @@ function buildPacket(type, main, second) {
 
 ## Подводные камни (важно)
 
-1. **GATT write race:** два `writeValueWithResponse` подряд без ожидания первого → `"GATT operation already in progress"`, команды теряются/перемешиваются. Фикс — очередь записей (`_gattQueue`): следующая запись только после подтверждения предыдущей.
-2. **Одно BLE-соединение:** ESP32 держит одно подключение — нельзя одновременно control.primastem.com и Scratch.
-3. **Маппинг LED-диодов вывернут** — левый = `'r'`, правый = `'l'`, оба = `'b'` (см. выше).
+1. **GATT write race:** два write подряд без ожидания первого → `"GATT operation already in progress"`, команды теряются/перемешиваются. Фикс — серийная очередь записей (`_gattQueue`).
+2. **Дедлок очереди записей — не зависеть от ACK записи:** если очередь ждёт `writeValueWithResponse`, а write-response ACK теряется (например, при просадке напряжения на моторах), такой write никогда не разрешается, и **вся очередь виснет навсегда** — робот стоит без движения до реконнекта, который сбрасывает `_gattQueue`. Фикс: предпочитать `writeValueWithoutResponse` (нет зависимости от ACK; движения тактирует notify busy/free) и ограничивать каждый write таймаутом, чтобы зависший write не блокировал очередь.
+3. **Одно BLE-соединение:** ESP32 держит одно подключение — нельзя одновременно control.primastem.com и Scratch.
+4. **Маппинг LED-диодов вывернут** — левый = `'r'`, правый = `'l'`, оба = `'b'` (см. выше).

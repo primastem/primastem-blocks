@@ -27,7 +27,7 @@ A Scratch (TurboWarp) extension that controls the physical **PrimaSTEM** robot o
 | robot free? | Boolean — is the robot idle? |
 | robot connected? | Boolean — is it connected? |
 
-> Block labels follow the editor language. English is the default, with translations for 50+ languages (most of TurboWarp's locales); any locale without a translation falls back to English.
+> Block labels and the **PrimaSTEM Robot** category name follow the editor language. English is the default, with translations for 50+ languages (most of TurboWarp's locales); any locale without a translation falls back to English.
 
 ## Requirements
 
@@ -57,14 +57,14 @@ when green flag clicked
 
 - **Unsandboxed extension.** TurboWarp runs unsandboxed extensions as a plain `<script>` in the main window, so `navigator.bluetooth` is available (Scratch's normal sandboxed extensions run in a Web Worker, where Web Bluetooth is blocked).
 - **Blocking commands.** Drive / turn / LED return a Promise that resolves when the robot reports `free`, so the next block waits.
-- **Serialized BLE writes.** Writes are queued so the next one starts only after the previous is acknowledged.
+- **Serialized BLE writes.** Writes go through a queue so commands never overlap. They use write-**without**-response (no ACK round-trip — moves are paced by the busy/free notify, not by the write ACK), and each write has a timeout, so a dropped response can't stall the queue.
 
 Protocol details: [docs/PROTOCOL.md](docs/PROTOCOL.md).
 
 ## Development
 
 ```bash
-npm test   # runs the packet-encoder self-test
+npm test   # packet-encoder + send-queue self-tests
 ```
 
 ## License
@@ -102,7 +102,7 @@ npm test   # runs the packet-encoder self-test
 | робот свободен? | Boolean — робот не занят? |
 | робот подключён? | Boolean — подключён? |
 
-> Подписи блоков следуют языку редактора. По умолчанию английский, плюс переводы на 50+ языков (почти все локали TurboWarp); для языка без перевода — фолбэк на английский.
+> Подписи блоков и название категории **PrimaSTEM Robot** следуют языку редактора. По умолчанию английский, плюс переводы на 50+ языков (почти все локали TurboWarp); для языка без перевода — фолбэк на английский.
 
 ## Требования
 
@@ -132,14 +132,14 @@ npm test   # runs the packet-encoder self-test
 
 - **Unsandboxed-расширение.** TurboWarp запускает unsandboxed-расширения как обычный `<script>` в главном окне, поэтому доступен `navigator.bluetooth` (обычные расширения Scratch работают в Web Worker, где Web Bluetooth заблокирован).
 - **Блокирующие команды.** Ехать / повернуть / LED возвращают Promise, который резолвится по сигналу `free` от робота — следующий блок ждёт.
-- **Сериализованные BLE-записи.** Записи в очереди: следующая стартует только после подтверждения предыдущей.
+- **Сериализованные BLE-записи.** Записи идут через очередь, чтобы команды не накладывались. Используется write-**without**-response (без ожидания ACK — движения тактируются сигналом busy/free, а не подтверждением записи), и у каждой записи есть таймаут, чтобы потерянный ответ не подвесил очередь.
 
 Детали протокола: [docs/PROTOCOL.md](docs/PROTOCOL.md).
 
 ## Разработка
 
 ```bash
-npm test   # запускает самотест энкодера пакетов
+npm test   # самотесты энкодера пакетов и очереди отправки
 ```
 
 ## Лицензия

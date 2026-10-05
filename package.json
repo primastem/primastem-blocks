@@ -4,7 +4,7 @@
   "description": "Расширение Scratch (TurboWarp) для управления роботом PrimaSTEM по Web Bluetooth",
   "main": "primastem.js",
   "scripts": {
-    "test": "node test/buildPacket.test.js && node test/queue.test.js"
+    "test": "node test/buildPacket.test.js && node test/queue.test.js && node test/waitBudget.test.js"
   },
   "license": "MIT",
   "repository": {

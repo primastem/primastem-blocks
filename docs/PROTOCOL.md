@@ -14,19 +14,19 @@ Source of truth: `index.html` from [primastem/control](https://github.com/primas
 
 - Device filter: `namePrefix: 'ROBOT'`, `optionalServices: [SERVICE]`.
 - Write: `writeValueWithoutResponse` when the characteristic supports it (no ACK round-trip), else `writeValueWithResponse`, else `writeValue`.
-- **State notify** — 1 byte: `0x01` = BUSY, `0x00` = FREE.
+- **State notify** — 1 byte: `0x01` = BUSY, `0x00` = FREE, `0x02` = error pulse (the move ended on the robot's time limit or against an obstacle; a normal FREE follows ~50 ms later). The extension treats `0x02` as FREE and prints a `console.warn`.
 
 ## Packet format
 
-9 bytes, little-endian: `[type:u8][main:u32][second:u32]`
+9 bytes, little-endian: `[type:u8][main:i32][second:i32]`. The firmware reads `main`/`second` as **signed** int32: a value above 2147483647 arrives negative and reverses a move.
 
 ```js
 const CMD = { log:0x01, move:0x02, led:0x03, sound:0x04, conf:0x05, lvl:0x06, name:0xAA, break:0xFF };
 function buildPacket(type, main, second) {
   const dv = new DataView(new ArrayBuffer(9));
   dv.setUint8(0, type);
-  dv.setUint32(1, main >>> 0, true);
-  dv.setUint32(5, second >>> 0, true);
+  dv.setInt32(1, main | 0, true);
+  dv.setInt32(5, second | 0, true);
   return dv.buffer;
 }
 ```
@@ -43,7 +43,7 @@ function buildPacket(type, main, second) {
 
 ### move (`0x02`)
 - main = direction ASCII: `'f'` forward, `'b'` back, `'l'` turn left, `'r'` turn right.
-- second = distance in mm (f/b) or angle in degrees (l/r).
+- second = distance in mm (f/b) or angle in degrees (l/r). The extension limits it to 0–10000 mm and 0–5000° (same as the PrimaSTEM remote); a negative value becomes 0.
 - Example: forward 100 mm → `02 66 00 00 00 64 00 00 00`.
 
 ### led (`0x03`)
@@ -52,7 +52,7 @@ function buildPacket(type, main, second) {
 - Example: both red → `03 62 00 00 00 72 00 00 00`.
 
 ### sound (`0x04`)
-- main = numeric sound index `0..998` (u32, **not** ASCII). Firmware plays `/spiffs/x%03d.mp3`; `main >= 999` is rejected.
+- main = numeric sound index `0..998` (integer, **not** ASCII). Firmware plays `/spiffs/x%03d.mp3`; `main >= 999` is rejected.
 - second = 0.
 - Blocking — sends BUSY on start, FREE when the clip finishes.
 - **Not every index has a file.** Audio files start at `x005`; `x000`–`x004` do not exist. A missing file plays nothing (still BUSY→FREE). Full list: [Audio Files Reference](https://docs.primastem.com/en/sounds_reference.md).
@@ -63,7 +63,7 @@ function buildPacket(type, main, second) {
 
 ## Blocking semantics
 
-`move` / `led` are blocking: the robot sends BUSY (0x01) on start, FREE (0x00) on completion. The next command waits for the FREE that follows the command's **own** BUSY (the `sawBusy` gate, so it doesn't resolve on a stale FREE). A ~15 s watchdog covers a lost notify.
+`move` / `led` are blocking: the robot sends BUSY (0x01) on start, FREE (0x00) on completion. The next command waits for the FREE that follows the command's **own** BUSY (the `sawBusy` gate, so it doesn't resolve on a stale FREE). A watchdog covers a lost notify; it follows the PrimaSTEM remote: drive max(35 s, 10 s + mm/30), turn max(35 s, 10 s + deg/20), at most 400 s; LED and sound 15 s. It is always longer than the robot's own move budget (≤ 380 s).
 
 ## Pitfalls (important)
 
@@ -90,19 +90,19 @@ function buildPacket(type, main, second) {
 
 - Фильтр устройства: `namePrefix: 'ROBOT'`, `optionalServices: [SERVICE]`.
 - Запись: `writeValueWithoutResponse`, если характеристика поддерживает (без ожидания ACK), иначе `writeValueWithResponse`, иначе `writeValue`.
-- **State notify** — 1 байт: `0x01` = BUSY, `0x00` = FREE.
+- **State notify** — 1 байт: `0x01` = BUSY, `0x00` = FREE, `0x02` = импульс ошибки (ход закончился по лимиту времени робота или об упор; обычный FREE придёт через ~50 мс). Расширение считает `0x02` за FREE и пишет `console.warn`.
 
 ## Формат пакета
 
-9 байт, little-endian: `[type:u8][main:u32][second:u32]`
+9 байт, little-endian: `[type:u8][main:i32][second:i32]`. Прошивка читает `main`/`second` как int32 **со знаком**: значение больше 2147483647 придёт отрицательным и развернёт ход.
 
 ```js
 const CMD = { log:0x01, move:0x02, led:0x03, sound:0x04, conf:0x05, lvl:0x06, name:0xAA, break:0xFF };
 function buildPacket(type, main, second) {
   const dv = new DataView(new ArrayBuffer(9));
   dv.setUint8(0, type);
-  dv.setUint32(1, main >>> 0, true);
-  dv.setUint32(5, second >>> 0, true);
+  dv.setInt32(1, main | 0, true);
+  dv.setInt32(5, second | 0, true);
   return dv.buffer;
 }
 ```
@@ -119,7 +119,7 @@ function buildPacket(type, main, second) {
 
 ### move (`0x02`)
 - main = направление ASCII: `'f'` вперёд, `'b'` назад, `'l'` поворот влево, `'r'` поворот вправо.
-- second = дистанция в мм (f/b) или угол в ° (l/r).
+- second = дистанция в мм (f/b) или угол в ° (l/r). Расширение ограничивает её 0–10000 мм и 0–5000° (как пульт PrimaSTEM); отрицательное значение становится 0.
 - Пример: вперёд 100 мм → `02 66 00 00 00 64 00 00 00`.
 
 ### led (`0x03`)
@@ -128,7 +128,7 @@ function buildPacket(type, main, second) {
 - Пример: оба красный → `03 62 00 00 00 72 00 00 00`.
 
 ### sound (`0x04`)
-- main = числовой индекс звука `0..998` (u32, **не** ASCII). Прошивка играет `/spiffs/x%03d.mp3`; `main >= 999` отклоняется.
+- main = числовой индекс звука `0..998` (целое, **не** ASCII). Прошивка играет `/spiffs/x%03d.mp3`; `main >= 999` отклоняется.
 - second = 0.
 - Блокирующая — BUSY при старте, FREE по завершении клипа.
 - **Файл есть не у каждого индекса.** Аудиофайлы начинаются с `x005`; `x000`–`x004` не существуют. Отсутствующий файл ничего не играет (BUSY→FREE всё равно). Полный список: [Audio Files Reference](https://docs.primastem.com/en/sounds_reference.md).
@@ -139,7 +139,7 @@ function buildPacket(type, main, second) {
 
 ## Блокирующая семантика
 
-`move` / `led` — блокирующие: робот шлёт BUSY (0x01) при старте, FREE (0x00) по завершении. Следующая команда ждёт FREE, который следует за **собственным** BUSY команды (гейт `sawBusy`, чтобы не резолвиться на устаревший FREE). Watchdog ~15 с — страховка при потере notify.
+`move` / `led` — блокирующие: робот шлёт BUSY (0x01) при старте, FREE (0x00) по завершении. Следующая команда ждёт FREE, который следует за **собственным** BUSY команды (гейт `sawBusy`, чтобы не резолвиться на устаревший FREE). Watchdog страхует от потери notify; он как у пульта PrimaSTEM: ход max(35 с, 10 с + мм/30), поворот max(35 с, 10 с + град/20), не больше 400 с; LED и звук 15 с. Он всегда длиннее собственного бюджета хода робота (≤ 380 с).
 
 ## Подводные камни (важно)
 

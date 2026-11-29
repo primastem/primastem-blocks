@@ -4,6 +4,7 @@
 
 ## [Unreleased]
 
+- **Works in PenguinMod.** Tested with a robot. README now has a "Where it works" table and step-by-step loading instructions for TurboWarp and PenguinMod.
 - **Fix — write-queue deadlock.** A lost write-response ACK (e.g. during a motor voltage sag) could leave a `writeValueWithResponse` pending forever, which deadlocked the serial send queue — the robot froze with no movement until a reconnect. Writes now prefer `writeValueWithoutResponse` (no ACK dependency; the busy/free notify paces moves) and each write has a 2 s timeout. Regression test `test/queue.test.js`.
 - **i18n — ~58 languages.** Block labels and the **PrimaSTEM Robot** category name now follow the editor language (most TurboWarp locales); any locale without a translation falls back to English.
 - Block: **play sound N** — plays a numbered sound stored on the robot. Command `0x04`, blocking (busy → free). Index clamped to 0–998; **default 5** (`x005` "Hi!" — the first file; `x000`–`x004` don't exist). See the [Audio Files Reference](https://docs.primastem.com/en/sounds_reference.md) for valid indices.
@@ -26,6 +27,7 @@ First working version, verified on real hardware.
 
 ## [Unreleased]
 
+- **Работает в PenguinMod.** Проверено с роботом. В README добавлены таблица «Где работает» и пошаговые инструкции загрузки для TurboWarp и PenguinMod.
 - **Фикс — дедлок очереди записей.** Потерянный write-response ACK (например, при просадке напряжения на моторах) мог оставить `writeValueWithResponse` навсегда неразрешённым, и серийная очередь отправки виснула — робот стоял без движения до реконнекта. Теперь записи предпочитают `writeValueWithoutResponse` (нет зависимости от ACK; движения тактирует notify busy/free), у каждой записи таймаут 2 с. Регресс-тест `test/queue.test.js`.
 - **i18n — ~58 языков.** Подписи блоков и название категории **PrimaSTEM Robot** теперь следуют языку редактора (почти все локали TurboWarp); для языка без перевода — фолбэк на английский.
 - Блок: **играть звук N** — проигрывает звук по номеру из памяти робота. Команда `0x04`, блокирующая (busy → free). Индекс ограничен 0–998; **дефолт 5** (`x005` «Hi!» — первый файл; `x000`–`x004` не существуют). Допустимые индексы — в [Audio Files Reference](https://docs.primastem.com/en/sounds_reference.md).

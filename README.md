@@ -2,7 +2,7 @@
 
 **English** · [Русский](#русский)
 
-A Scratch (TurboWarp) extension that controls the physical **PrimaSTEM** robot over **Web Bluetooth** — no app install, no Scratch Link. Same BLE protocol as the official panel [control.primastem.com](https://control.primastem.com).
+A Scratch extension for **TurboWarp** and **PenguinMod** that controls the physical **PrimaSTEM** robot over **Web Bluetooth** — no app install, no Scratch Link. Same BLE protocol as the official panel [control.primastem.com](https://control.primastem.com).
 
 ## Features
 
@@ -35,7 +35,17 @@ A Scratch (TurboWarp) extension that controls the physical **PrimaSTEM** robot o
 - **HTTPS or `localhost`** — Web Bluetooth needs a secure context.
 - ⚠️ **iOS Safari is not supported** (no Web Bluetooth). On iPhone / iPad use the [Bluefy](https://apps.apple.com/app/bluefy-web-ble-browser/id1492822055) browser.
 
-## Quick start
+## Where it works
+
+| Editor | Works? |
+|---|---|
+| [TurboWarp](https://turbowarp.org/editor) | ✅ |
+| [PenguinMod](https://studio.penguinmod.com/editor.html) | ✅ |
+| Official Scratch (scratch.mit.edu) | ❌ — it can't load custom extensions |
+
+The extension must run **without the sandbox**: Web Bluetooth is blocked inside the sandbox.
+
+## Quick start: TurboWarp
 
 1. Open <https://turbowarp.org/editor>.
 2. Bottom-left → **Add Extension** → **Custom Extension**.
@@ -43,7 +53,20 @@ A Scratch (TurboWarp) extension that controls the physical **PrimaSTEM** robot o
 4. Tick ✅ **Run extension without sandbox** (required — Web Bluetooth only works unsandboxed).
 5. **Load**. The **PrimaSTEM Robot** category appears in the block palette.
 
-Then build a script (block labels shown in English here for clarity):
+## Quick start: PenguinMod
+
+1. Open <https://studio.penguinmod.com/editor.html>.
+2. Bottom-left, under the block categories → the blue **Add Extension** button. The **Choose an Extension** window opens.
+3. In the left column, scroll down to **Actions** → **Load Custom Extension**.
+4. **URL** tab → paste
+   `https://raw.githubusercontent.com/primastem/primastem-blocks/main/primastem.js`
+   (or use the **File** tab and choose `primastem.js`).
+5. Tick ✅ **Run extension without sandbox**. PenguinMod shows a red warning about unsandboxed extensions; that is expected.
+6. **Load**. The **PrimaSTEM Robot** category appears in the block palette.
+
+## First script
+
+Build a script (block labels shown in English here for clarity):
 
 ```
 when green flag clicked
@@ -55,7 +78,7 @@ when green flag clicked
 
 ## How it works
 
-- **Unsandboxed extension.** TurboWarp runs unsandboxed extensions as a plain `<script>` in the main window, so `navigator.bluetooth` is available (Scratch's normal sandboxed extensions run in a Web Worker, where Web Bluetooth is blocked).
+- **Unsandboxed extension.** TurboWarp and PenguinMod run unsandboxed extensions as a plain `<script>` in the main window, so `navigator.bluetooth` is available (Scratch's normal sandboxed extensions run in a Web Worker, where Web Bluetooth is blocked).
 - **Blocking commands.** Drive / turn / LED return a Promise that resolves when the robot reports `free`, so the next block waits.
 - **Serialized BLE writes.** Writes go through a queue so commands never overlap. They use write-**without**-response (no ACK round-trip — moves are paced by the busy/free notify, not by the write ACK), and each write has a timeout, so a dropped response can't stall the queue.
 
@@ -77,7 +100,7 @@ npm test   # packet-encoder + send-queue self-tests
 
 [English](#primastem-blocks) · **Русский**
 
-Расширение Scratch (TurboWarp) для управления физическим роботом **PrimaSTEM** по **Web Bluetooth** — без установки приложений, без Scratch Link. Тот же BLE-протокол, что и у официальной панели [control.primastem.com](https://control.primastem.com).
+Расширение Scratch для **TurboWarp** и **PenguinMod**, которое управляет физическим роботом **PrimaSTEM** по **Web Bluetooth** — без установки приложений, без Scratch Link. Тот же BLE-протокол, что и у официальной панели [control.primastem.com](https://control.primastem.com).
 
 ## Возможности
 
@@ -110,7 +133,17 @@ npm test   # packet-encoder + send-queue self-tests
 - **HTTPS или `localhost`** — Web Bluetooth требует защищённый контекст.
 - ⚠️ **iOS Safari не поддерживается** (нет Web Bluetooth). На iPhone / iPad — браузер [Bluefy](https://apps.apple.com/app/bluefy-web-ble-browser/id1492822055).
 
-## Быстрый старт
+## Где работает
+
+| Редактор | Работает? |
+|---|---|
+| [TurboWarp](https://turbowarp.org/editor) | ✅ |
+| [PenguinMod](https://studio.penguinmod.com/editor.html) | ✅ |
+| Официальный Scratch (scratch.mit.edu) | ❌ — не умеет загружать сторонние расширения |
+
+Расширение должно работать **без песочницы**: из песочницы Web Bluetooth недоступен.
+
+## Быстрый старт: TurboWarp
 
 1. Открыть <https://turbowarp.org/editor>.
 2. Слева внизу → **Добавить расширение** → **Custom Extension**.
@@ -118,7 +151,20 @@ npm test   # packet-encoder + send-queue self-tests
 4. Поставить ✅ **Run extension without sandbox** (обязательно — Web Bluetooth работает только вне песочницы).
 5. **Load**. Слева появится категория **PrimaSTEM Robot**.
 
-Затем собрать скрипт:
+## Быстрый старт: PenguinMod
+
+1. Открыть <https://studio.penguinmod.com/editor.html>.
+2. Слева внизу, под списком категорий блоков → синяя кнопка **Add Extension**. Откроется окно **Choose an Extension**.
+3. В левой колонке прокрутить вниз до раздела **Actions** → **Load Custom Extension**.
+4. Вкладка **URL** → вставить
+   `https://raw.githubusercontent.com/primastem/primastem-blocks/main/primastem.js`
+   (или вкладка **File** → выбрать `primastem.js`).
+5. Поставить ✅ **Run extension without sandbox**. PenguinMod покажет красное предупреждение про режим без песочницы, так и должно быть.
+6. **Load**. Слева появится категория **PrimaSTEM Robot**.
+
+## Первый скрипт
+
+Собрать скрипт:
 
 ```
 когда зелёный флаг нажат
@@ -130,7 +176,7 @@ npm test   # packet-encoder + send-queue self-tests
 
 ## Как это работает
 
-- **Unsandboxed-расширение.** TurboWarp запускает unsandboxed-расширения как обычный `<script>` в главном окне, поэтому доступен `navigator.bluetooth` (обычные расширения Scratch работают в Web Worker, где Web Bluetooth заблокирован).
+- **Unsandboxed-расширение.** TurboWarp и PenguinMod запускают unsandboxed-расширения как обычный `<script>` в главном окне, поэтому доступен `navigator.bluetooth` (обычные расширения Scratch работают в Web Worker, где Web Bluetooth заблокирован).
 - **Блокирующие команды.** Ехать / повернуть / LED возвращают Promise, который резолвится по сигналу `free` от робота — следующий блок ждёт.
 - **Сериализованные BLE-записи.** Записи идут через очередь, чтобы команды не накладывались. Используется write-**without**-response (без ожидания ACK — движения тактируются сигналом busy/free, а не подтверждением записи), и у каждой записи есть таймаут, чтобы потерянный ответ не подвесил очередь.
 

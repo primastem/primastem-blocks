@@ -628,20 +628,42 @@
   // ===== BLE protocol (1:1 with control.primastem.com) =====
   const SERVICE    = 'bd9e1632-0100-4d63-ad5f-27f115379843';
   const CMD_CHAR   = 'bd9e1632-0101-4d63-ad5f-27f115379843'; // write
-  const STATE_CHAR = 'bd9e1632-0102-4d63-ad5f-27f115379843'; // notify: 0x01 busy / 0x00 free
+  const STATE_CHAR = 'bd9e1632-0102-4d63-ad5f-27f115379843'; // notify: 0x01 busy / 0x00 free / 0x02 error pulse
 
   const CMD = { log: 0x01, move: 0x02, led: 0x03, sound: 0x04, conf: 0x05, lvl: 0x06, name: 0xAA, break: 0xFF };
 
-  const WATCHDOG_MS = 15000; // safety, as in the original, if a 'free' notify is lost
+  const WATCHDOG_MS = 15000; // LED / sound: safety, as in the original, if a 'free' notify is lost
+
+  // Move/turn wait budget = the PrimaSTEM remote's formula (remote firmware nfc_processor.cpp,
+  // robot_cmd_wait_ms): drive max(35 s, 10 s + |mm| / 30 mm/s), turn max(35 s, 10 s + |deg| / 20 deg/s),
+  // never above 400 s. Always longer than the robot's own move budget (<= 380 s), so a long move
+  // is never treated as finished while the robot still drives. A flat 15 s used to release the
+  // block after ~700 mm / ~700 deg and the next blocks ran on top of the move.
+  const MOVE_WAIT_MIN_MS = 35000;
+  const MOVE_WAIT_BASE_MS = 10000;
+  const MOVE_WAIT_MAX_MS = 400000;
+  const MOVE_WAIT_MM_S = 30;
+  const TURN_WAIT_DEG_S = 20;
+
+  // Value limits = the remote's limits (robot config.h): 0..10000 mm, 0..5000 deg.
+  // The robot reads main/second as SIGNED int32 (cmd_processor.cpp): a value above 2147483647
+  // would arrive negative and make the robot drive/turn the wrong way.
+  const MAX_MM = 10000;
+  const MAX_DEG = 5000;
+
+  // State notify byte 0x02: the move ended on the robot's time limit or against an obstacle
+  // (or a child held the robot). A normal FREE follows ~50 ms later.
+  const STATE_ERROR = 0x02;
   const WRITE_TIMEOUT_MS = 2000; // a single GATT write must never deadlock the serial queue
 
-  // 9 bytes, little-endian: [type:u8][main:u32][second:u32]
+  // 9 bytes, little-endian: [type:u8][main:i32][second:i32]
+  // The firmware reads main/second as SIGNED int32 LE; |0 gives the same bytes as the old >>>0.
   function buildPacket(type, main, second) {
     const buf = new ArrayBuffer(9);
     const dv = new DataView(buf);
     dv.setUint8(0, type);
-    dv.setUint32(1, main >>> 0, true);
-    dv.setUint32(5, second >>> 0, true);
+    dv.setInt32(1, main | 0, true);
+    dv.setInt32(5, second | 0, true);
     return buf;
   }
 
@@ -650,6 +672,22 @@
     if (!isFinite(n) || n < 0) n = 0;
     if (n > 4294967295) n = 4294967295;
     return n;
+  }
+
+  const clampMm = (n) => Math.min(MAX_MM, clampU32(n));   // distance 0..10000 mm
+  const clampDeg = (n) => Math.min(MAX_DEG, clampU32(n)); // angle 0..5000 deg
+
+  // How long a blocking command may wait for 'free': move/turn by the remote's formula,
+  // everything else WATCHDOG_MS as before. second is read as int32 like the firmware, then |..|.
+  function waitBudgetMs(type, main, second) {
+    if (type !== CMD.move) return WATCHDOG_MS;
+    const dir = String.fromCharCode(main);
+    const v = Math.abs(second | 0);
+    let ms;
+    if (dir === 'f' || dir === 'b') ms = MOVE_WAIT_BASE_MS + v * 1000 / MOVE_WAIT_MM_S;
+    else if (dir === 'l' || dir === 'r') ms = MOVE_WAIT_BASE_MS + v * 1000 / TURN_WAIT_DEG_S;
+    else return WATCHDOG_MS;
+    return Math.round(Math.min(MOVE_WAIT_MAX_MS, Math.max(MOVE_WAIT_MIN_MS, ms)));
   }
 
   // sound index 0..998 — firmware plays /spiffs/x%03d.mp3 and rejects main >= 999
@@ -724,8 +762,15 @@
     }
 
     _onState(e) {
-      const busy = e.target.value.getUint8(0) === 0x01;
-      dlog('state <-', busy ? 'BUSY' : 'FREE');
+      const v = e.target.value.getUint8(0);
+      const busy = v === 0x01;
+      if (v === STATE_ERROR) {
+        // Shown always (not only in DEBUG): the only hint why the robot did not reach the
+        // target. The flow stays as before: 0x02 counts as 'free' and closes the block.
+        console.warn('[PrimaSTEM] robot stopped before reaching the target (time limit or obstacle)');
+      } else {
+        dlog('state <-', busy ? 'BUSY' : 'FREE');
+      }
       this._busy = busy;
       // as in the original: resolve only on the 'free' that follows this step's own 'busy'
       for (const w of this._waiters.slice()) {
@@ -794,7 +839,7 @@
 
         // add waiter BEFORE write — otherwise the BUSY notify arrives before .then() and
         // sawBusy never gets set (race condition)
-        waiter.t = setTimeout(finish, WATCHDOG_MS);
+        waiter.t = setTimeout(finish, waitBudgetMs(type, main, second));
         this._waiters.push(waiter);
         this._write(buildPacket(type, main, second)).catch(finish);
       });
@@ -808,12 +853,12 @@
     // ---------- Blocks ----------
     drive(args) {
       const dir = args.DIR === 'b' ? 'b' : 'f';
-      return this._sendBlocking(CMD.move, code(dir), clampU32(args.MM));
+      return this._sendBlocking(CMD.move, code(dir), clampMm(args.MM));
     }
 
     turn(args) {
       const side = args.SIDE === 'r' ? 'r' : 'l';
-      return this._sendBlocking(CMD.move, code(side), clampU32(args.DEG));
+      return this._sendBlocking(CMD.move, code(side), clampDeg(args.DEG));
     }
 
     led(args) {

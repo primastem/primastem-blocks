@@ -1,5 +1,6 @@
 // Самотест энкодера пакетов PrimaSTEM. Запуск: node test/buildPacket.test.js
-// Проверяет 9-байтную раскладку [type:u8][main:u32 LE][second:u32 LE] и маппинг команд.
+// Проверяет 9-байтную раскладку [type:u8][main:i32 LE][second:i32 LE] и маппинг команд.
+// Копия buildPacket из primastem.js: прошивка читает main/second как int32 СО ЗНАКОМ.
 
 const CMD = { log: 0x01, move: 0x02, led: 0x03, sound: 0x04, conf: 0x05, lvl: 0x06, name: 0xAA, break: 0xFF };
 const code = (ch) => ch.charCodeAt(0);
@@ -8,8 +9,8 @@ function buildPacket(type, main, second) {
   const buf = new ArrayBuffer(9);
   const dv = new DataView(buf);
   dv.setUint8(0, type);
-  dv.setUint32(1, main >>> 0, true);
-  dv.setUint32(5, second >>> 0, true);
+  dv.setInt32(1, main | 0, true);
+  dv.setInt32(5, second | 0, true);
   return new Uint8Array(buf);
 }
 
@@ -61,6 +62,16 @@ eq('sound 998',
 eq('stop',
   buildPacket(CMD.break, 0, 0),
   [0xff, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00]);
+
+// повернуть вправо 5000° (максимум): second=5000 -> 0x88 0x13 0x00 0x00 (LE)
+eq('turn right 5000deg',
+  buildPacket(CMD.move, code('r'), 5000),
+  [0x02, 0x72, 0x00, 0x00, 0x00, 0x88, 0x13, 0x00, 0x00]);
+
+// int32: байты прежнего u32 сохраняются (0xFFFFFFFF = -1 -> ff ff ff ff)
+eq('u32 max == int32 -1 bytes',
+  buildPacket(CMD.move, code('f'), 4294967295),
+  [0x02, 0x66, 0x00, 0x00, 0x00, 0xff, 0xff, 0xff, 0xff]);
 
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

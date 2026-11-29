@@ -652,7 +652,7 @@
   const MAX_DEG = 5000;
 
   // State notify byte 0x02: the move ended on the robot's time limit or against an obstacle
-  // (or a child held the robot). A normal FREE follows ~50 ms later.
+  // (or a child held the robot). A normal FREE follows ~50 ms later; the block ends on that FREE.
   const STATE_ERROR = 0x02;
   const WRITE_TIMEOUT_MS = 2000; // a single GATT write must never deadlock the serial queue
 
@@ -763,14 +763,16 @@
 
     _onState(e) {
       const v = e.target.value.getUint8(0);
-      const busy = v === 0x01;
       if (v === STATE_ERROR) {
         // Shown always (not only in DEBUG): the only hint why the robot did not reach the
-        // target. The flow stays as before: 0x02 counts as 'free' and closes the block.
+        // target. 0x02 does NOT close the block: the firmware sends 0x02 and then a normal
+        // 0x00 FREE ~50 ms later (robot motor_ctrl.cpp). Closing on 0x02 would leave that
+        // 0x00 to close the NEXT block early. Wait for the FREE; the watchdog still covers it.
         console.warn('[PrimaSTEM] robot stopped before reaching the target (time limit or obstacle)');
-      } else {
-        dlog('state <-', busy ? 'BUSY' : 'FREE');
+        return;
       }
+      const busy = v === 0x01;
+      dlog('state <-', busy ? 'BUSY' : 'FREE');
       this._busy = busy;
       // as in the original: resolve only on the 'free' that follows this step's own 'busy'
       for (const w of this._waiters.slice()) {

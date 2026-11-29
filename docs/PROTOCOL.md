@@ -14,7 +14,7 @@ Source of truth: `index.html` from [primastem/control](https://github.com/primas
 
 - Device filter: `namePrefix: 'ROBOT'`, `optionalServices: [SERVICE]`.
 - Write: `writeValueWithoutResponse` when the characteristic supports it (no ACK round-trip), else `writeValueWithResponse`, else `writeValue`.
-- **State notify** — 1 byte: `0x01` = BUSY, `0x00` = FREE, `0x02` = error pulse (the move ended on the robot's time limit or against an obstacle; a normal FREE follows ~50 ms later). The extension treats `0x02` as FREE and prints a `console.warn`.
+- **State notify** — 1 byte: `0x01` = BUSY, `0x00` = FREE, `0x02` = error pulse (the move ended on the robot's time limit or against an obstacle; a normal FREE follows ~50 ms later). The extension prints a `console.warn` on `0x02` and ends the block on the FREE that follows (the watchdog covers a lost FREE).
 
 ## Packet format
 
@@ -90,7 +90,7 @@ function buildPacket(type, main, second) {
 
 - Фильтр устройства: `namePrefix: 'ROBOT'`, `optionalServices: [SERVICE]`.
 - Запись: `writeValueWithoutResponse`, если характеристика поддерживает (без ожидания ACK), иначе `writeValueWithResponse`, иначе `writeValue`.
-- **State notify** — 1 байт: `0x01` = BUSY, `0x00` = FREE, `0x02` = импульс ошибки (ход закончился по лимиту времени робота или об упор; обычный FREE придёт через ~50 мс). Расширение считает `0x02` за FREE и пишет `console.warn`.
+- **State notify** — 1 байт: `0x01` = BUSY, `0x00` = FREE, `0x02` = импульс ошибки (ход закончился по лимиту времени робота или об упор; обычный FREE придёт через ~50 мс). Расширение на `0x02` пишет `console.warn` и завершает блок по следующему за ним FREE (если FREE потерялся, сработает сторож).
 
 ## Формат пакета
 

@@ -96,18 +96,25 @@ async function testErrorPulse() {
   notify(inst, 0x01);
   notify(inst, 0x02); // робот упёрся / таймаут: импульс ошибки
   await new Promise((r) => setTimeout(r, 10));
-  console.warn = realWarn;
-  check('0x02 closes the block (flow unchanged)', done, true);
+  // Прошивка шлёт 0x02, через ~50 мс обычный 0x00 (motor_ctrl.cpp). Блок кончается на 0x00.
+  check('0x02 does not close the block', done, false);
   check('0x02 reported with a readable text', warns.length === 1 && /stopped before reaching the target/.test(warns[0]), true);
-  check('robot free after 0x02', inst.isFree(), true);
-  // FREE через 50 мс после импульса — следующий блок его игнорирует (гейт sawBusy)
-  let next = false;
-  const p2 = inst.led({ LEDSIDE: 'b', COLOR: 'g' }).then(() => { next = true; });
+  check('robot still busy after 0x02', inst.isFree(), false);
   notify(inst, 0x00);
   await new Promise((r) => setTimeout(r, 10));
-  check('late FREE after 0x02 does not close the next block', next, false);
-  inst.stop();
-  await p; await p2;
+  console.warn = realWarn;
+  check('FREE after 0x02 closes the block', done, true);
+  check('robot free after that FREE', inst.isFree(), true);
+  await p;
+  // Следующий блок закрывается только своим FREE
+  let next = false;
+  const p2 = inst.led({ LEDSIDE: 'b', COLOR: 'g' }).then(() => { next = true; });
+  notify(inst, 0x01);
+  await new Promise((r) => setTimeout(r, 10));
+  check('next block waits for its own FREE', next, false);
+  notify(inst, 0x00);
+  await p2;
+  check('next block closes on its own FREE', next, true);
 }
 
 (async () => {

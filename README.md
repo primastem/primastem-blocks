@@ -37,13 +37,14 @@ A Scratch extension for **TurboWarp** and **PenguinMod** that controls the physi
 
 ## Where it works
 
-| Editor | Works? |
-|---|---|
-| [TurboWarp](https://turbowarp.org/editor) | ✅ |
-| [PenguinMod](https://studio.penguinmod.com/editor.html) | ✅ |
-| Official Scratch (scratch.mit.edu) | ❌ — it can't load custom extensions |
+| Editor | Link | What to do |
+|---|---|---|
+| **PrimaSTEM Scratch** (our editor) | <https://scratch.primastem.com> | Nothing: the extension is built in and loads on its own. The editor is set up for the robot, without the sprite and animation categories. |
+| TurboWarp | <https://turbowarp.org/editor> | Load the extension yourself: see [Quick start: TurboWarp](#quick-start-turbowarp). |
+| PenguinMod | <https://studio.penguinmod.com/editor.html> | Load the extension yourself: see [Quick start: PenguinMod](#quick-start-penguinmod). |
+| Official Scratch (scratch.mit.edu) | — | ❌ Not supported: it can't load custom extensions. |
 
-The extension must run **without the sandbox**: Web Bluetooth is blocked inside the sandbox.
+In TurboWarp and PenguinMod the extension must run **without the sandbox**: Web Bluetooth is blocked inside the sandbox.
 
 ## Quick start: TurboWarp
 
@@ -135,13 +136,14 @@ npm test   # packet-encoder + send-queue self-tests
 
 ## Где работает
 
-| Редактор | Работает? |
-|---|---|
-| [TurboWarp](https://turbowarp.org/editor) | ✅ |
-| [PenguinMod](https://studio.penguinmod.com/editor.html) | ✅ |
-| Официальный Scratch (scratch.mit.edu) | ❌ — не умеет загружать сторонние расширения |
+| Редактор | Ссылка | Что сделать |
+|---|---|---|
+| **PrimaSTEM Scratch** (наш редактор) | <https://scratch.primastem.com> | Ничего: расширение встроено и загружается само. Редактор настроен под робота, без категорий для спрайтов и анимации. |
+| TurboWarp | <https://turbowarp.org/editor> | Загрузить расширение самому: см. [Быстрый старт: TurboWarp](#быстрый-старт-turbowarp). |
+| PenguinMod | <https://studio.penguinmod.com/editor.html> | Загрузить расширение самому: см. [Быстрый старт: PenguinMod](#быстрый-старт-penguinmod). |
+| Официальный Scratch (scratch.mit.edu) | — | ❌ Не поддерживается: не умеет загружать сторонние расширения. |
 
-Расширение должно работать **без песочницы**: из песочницы Web Bluetooth недоступен.
+В TurboWarp и PenguinMod расширение должно работать **без песочницы**: из песочницы Web Bluetooth недоступен.
 
 ## Быстрый старт: TurboWarp
 
